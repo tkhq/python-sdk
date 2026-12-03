@@ -1,6 +1,6 @@
 PYTHON ?= $(shell command -v python3 >/dev/null 2>&1 && echo python3 || echo python)
 
-.PHONY: generate generate-types generate-http test format format-check typecheck install clean help changeset changeset-status changeset-version changeset-changelog build prepare-release
+.PHONY: lock generate generate-types generate-http test format format-check typecheck install clean help changeset changeset-status changeset-version changeset-changelog build prepare-release
 
 help:
 	@echo "Available commands:"
@@ -51,11 +51,13 @@ typecheck:
 
 install:
 	@echo "📦 Installing packages in dev mode..."
-	@pip install -e .[dev]
-	@pip install -e ./packages/sdk-types[dev]
-	@pip install -e ./packages/api-key-stamper[dev]
-	@pip install -e ./packages/http[dev]
+	@pip install --require-hashes -r requirements-lock.txt
+	@pip install --no-deps -e . -e ./packages/sdk-types -e ./packages/api-key-stamper -e ./packages/http
 	@echo "✅ All packages installed"
+
+lock:
+	@echo "🔒 Regenerating requirements-lock.txt..."
+	@uv pip compile pyproject.toml packages/sdk-types/pyproject.toml packages/api-key-stamper/pyproject.toml packages/http/pyproject.toml --extra dev --universal --python-version 3.10 --generate-hashes --no-emit-package turnkey-sdk-types --no-emit-package turnkey-api-key-stamper --no-emit-package turnkey-http --no-emit-package turnkey-oss -o requirements-lock.txt
 
 build:
 	@echo "📦 Building packages for distribution..."
