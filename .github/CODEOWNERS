@@ -1,0 +1,9 @@
+# CI workflows.
+/.github/workflows/ @tkhq/dependency-reviewers
+
+# Build and release config that CI runs: the composite setup action and the Makefile targets.
+/.github/actions/ @tkhq/dependency-reviewers
+/Makefile @tkhq/dependency-reviewers
+
+# Changes to this file also need dependency reviewers.
+/.github/CODEOWNERS @tkhq/dependency-reviewers
