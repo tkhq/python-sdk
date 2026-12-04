@@ -1,18 +1,45 @@
 name: Validate and Publish
 
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches:
       - main
 
 permissions:
-  contents: write
-  id-token: write
+  contents: read
 
 jobs:
+  release-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      head_ref: ${{ steps.find.outputs.head_ref }}
+    steps:
+      # Finds the merged `release/v*` PR from this repo whose merge commit is `GITHUB_SHA`.
+      # Fails if none is found but `HEAD_COMMIT_MESSAGE` names a `release/v*` branch.
+      - name: Find merged release PR
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          head_ref=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '
+            [.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
+              .base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY and
+              (.head.ref | startswith("release/v")))] | first | .head.ref // ""')
+          if [[ -z "${head_ref}" && "${HEAD_COMMIT_MESSAGE}" == *"from tkhq/release/v"* ]]; then
+            echo "::error::${GITHUB_SHA} looks like a release PR merge, but no merged release PR was found for it."
+            exit 1
+          fi
+          echo "Release PR branch: ${head_ref:-none}"
+          echo "head_ref=${head_ref}" >> "$GITHUB_OUTPUT"
+
   build:
-    if: github.event.pull_request.merged == true && startsWith(github.head_ref, 'release/v')
+    needs: release-pr
+    if: needs.release-pr.outputs.head_ref != ''
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -23,13 +50,17 @@ jobs:
       # https://github.com/actions/checkout
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Extract and validate version from branch name
         id: extract-version
+        env:
+          RELEASE_BRANCH: ${{ needs.release-pr.outputs.head_ref }}
         run: |
-          VERSION="${GITHUB_HEAD_REF#release/}"
+          VERSION="${RELEASE_BRANCH#release/}"
           if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::Branch name does not match expected format release/vX.X.X (got: $GITHUB_HEAD_REF)"
+            echo "::error::Branch name does not match expected format release/vX.X.X (got: $RELEASE_BRANCH)"
             exit 1
           fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
@@ -53,6 +84,10 @@ jobs:
     name: Publish to PyPI
     needs: build
     environment: production
+    permissions:
+      # `contents: write` creates the GitHub release; `id-token: write` is for PyPI trusted publishing.
+      contents: write
+      id-token: write
     runs-on:
       group: package-deploy # environment: production; require manual approval for production deployments
 
@@ -60,6 +95,8 @@ jobs:
       # https://github.com/actions/checkout
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
 
       - name: Setup Python
         uses: ./.github/actions/setup-python
@@ -97,6 +134,24 @@ jobs:
           echo "Artifacts to publish:"
           ls -la dist-to-publish/
 
+      # Fails if a release for `RELEASE_TAG` already exists, or if the tag points at a commit other than `GITHUB_SHA`.
+      - name: Verify release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "::error::A release for ${RELEASE_TAG} already exists."
+            exit 1
+          fi
+          if tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${RELEASE_TAG}" --jq .sha 2>/dev/null); then
+            if [[ "${tag_sha}" != "${GITHUB_SHA}" ]]; then
+              echo "::error::${RELEASE_TAG} points to ${tag_sha}, not ${GITHUB_SHA}."
+              exit 1
+            fi
+          fi
+
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@ed0c53931b1dc9bd32cbe73a98c7f6766f8a527e # v1.13.0
         with:
@@ -107,12 +162,25 @@ jobs:
         uses: softprops/action-gh-release@da05d552573ad5aba039eaac05058a918a7bf631 # v2.2.2
         with:
           tag_name: ${{ needs.build.outputs.version }}
+          target_commitish: ${{ github.sha }}
           name: Release ${{ needs.build.outputs.version }}
           generate_release_notes: true
           draft: false
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Verify release tag target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${RELEASE_TAG}" --jq .sha)
+          if [[ "${tag_sha}" != "${GITHUB_SHA}" ]]; then
+            echo "::error::${RELEASE_TAG} points to ${tag_sha}, not ${GITHUB_SHA}."
+            exit 1
+          fi
       
       - name: Success
         run: |
