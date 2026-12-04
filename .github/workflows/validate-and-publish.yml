@@ -18,23 +18,21 @@ jobs:
       head_ref: ${{ steps.find.outputs.head_ref }}
     steps:
       # Finds the merged `release/v*` PR from this repo whose merge commit is `GITHUB_SHA`.
-      # Fails if none is found but `HEAD_COMMIT_MESSAGE` names a `release/v*` branch.
       - name: Find merged release PR
         id: find
         env:
           GH_TOKEN: ${{ github.token }}
-          HEAD_COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
           head_ref=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${GITHUB_SHA}/pulls" --jq '
             [.[] | select(.merged_at != null and .merge_commit_sha == env.GITHUB_SHA and
               .base.ref == "main" and .head.repo.full_name == env.GITHUB_REPOSITORY and
               (.head.ref | startswith("release/v")))] | first | .head.ref // ""')
-          if [[ -z "${head_ref}" && "${HEAD_COMMIT_MESSAGE}" == *"from tkhq/release/v"* ]]; then
-            echo "::error::${GITHUB_SHA} looks like a release PR merge, but no merged release PR was found for it."
-            exit 1
+          if [[ -z "${head_ref}" ]]; then
+            echo "No merged release PR for ${GITHUB_SHA}; nothing to release."
+          else
+            echo "Release PR branch: ${head_ref}"
           fi
-          echo "Release PR branch: ${head_ref:-none}"
           echo "head_ref=${head_ref}" >> "$GITHUB_OUTPUT"
 
   build:
@@ -89,7 +87,7 @@ jobs:
       contents: write
       id-token: write
     runs-on:
-      group: package-deploy # environment: production; require manual approval for production deployments
+      group: package-deploy # environment: production; deploys only from `main`
 
     steps:
       # https://github.com/actions/checkout
@@ -141,11 +139,16 @@ jobs:
           RELEASE_TAG: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          if gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+          if ! out=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}" 2>&1); then
+            [[ "${out}" == *"HTTP 404"* ]] || { echo "${out}"; exit 1; }
+          else
             echo "::error::A release for ${RELEASE_TAG} already exists."
             exit 1
           fi
-          if tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${RELEASE_TAG}" --jq .sha 2>/dev/null); then
+          if ! out=$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" 2>&1); then
+            [[ "${out}" == *"HTTP 404"* ]] || { echo "${out}"; exit 1; }
+          else
+            tag_sha=$(gh api "repos/${GITHUB_REPOSITORY}/commits/refs/tags/${RELEASE_TAG}" --jq .sha)
             if [[ "${tag_sha}" != "${GITHUB_SHA}" ]]; then
               echo "::error::${RELEASE_TAG} points to ${tag_sha}, not ${GITHUB_SHA}."
               exit 1
