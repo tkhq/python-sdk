@@ -32,3 +32,19 @@ payload_str = json.dumps(payload)
 stamp = stamper.stamp(payload_str)
 ```
 
+ML-DSA-44 uses the same stamper. `generate` returns the seed as `private_key` and the 1312-byte public key as `public_key`. Register that public key with `API_KEY_CURVE_ML_DSA_44`.
+
+```python
+from turnkey_api_key_stamper import ApiKeyAlgorithm, ApiKeyStamper, ApiKeyStamperConfig, TurnkeyApiKey
+
+key = TurnkeyApiKey.generate(ApiKeyAlgorithm.ML_DSA_44)
+stamper = ApiKeyStamper(
+    ApiKeyStamperConfig(
+        api_public_key=key.public_key,
+        api_private_key=key.private_key,
+        algorithm=ApiKeyAlgorithm.ML_DSA_44,
+    )
+)
+stamp = stamper.stamp(payload_str)
+```
+
