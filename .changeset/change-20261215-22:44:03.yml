@@ -1,0 +1,4 @@
+type: minor
+packages: [ api-key-stamper ]
+changelog: |-
+  Add ML-DSA-44 API keys. Generate a key, or pass algorithm API_KEY_CURVE_ML_DSA_44 to ApiKeyStamper. P-256 stays the default.
