@@ -1,0 +1,4 @@
+type: minor
+packages: [ http, sdk-types ]
+changelog: |-
+  Sync the generated client with the current public API, including ML-DSA-44 API keys.

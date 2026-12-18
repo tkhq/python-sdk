@@ -954,6 +954,42 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
         )
 
+    def get_indicative_swap_quote(
+        self, input: GetIndicativeSwapQuoteBody
+    ) -> GetIndicativeSwapQuoteResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/get_indicative_swap_quote",
+            body,
+            GetIndicativeSwapQuoteResponse,
+        )
+
+    def stamp_get_indicative_swap_quote(
+        self, input: GetIndicativeSwapQuoteBody
+    ) -> SignedRequest:
+        """Stamp a getIndicativeSwapQuote request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/get_indicative_swap_quote"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
     def get_ip_allowlist(self, input: GetIpAllowlistBody) -> GetIpAllowlistResponse:
         # Convert Pydantic model to dict
         input_dict = input.model_dump(by_alias=True, exclude_none=True)
@@ -1706,6 +1742,42 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
         )
 
+    def get_tvc_manifest_generation_info(
+        self, input: GetTvcManifestGenerationInfoBody
+    ) -> GetTvcManifestGenerationInfoResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/get_tvc_manifest_generation_info",
+            body,
+            GetTvcManifestGenerationInfoResponse,
+        )
+
+    def stamp_get_tvc_manifest_generation_info(
+        self, input: GetTvcManifestGenerationInfoBody
+    ) -> SignedRequest:
+        """Stamp a getTvcManifestGenerationInfo request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/get_tvc_manifest_generation_info"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
     def get_tvc_qos_versions(
         self, input: GetTvcQosVersionsBody
     ) -> GetTvcQosVersionsResponse:
@@ -1855,6 +1927,42 @@ class TurnkeyClient:
         body = {"organizationId": organization_id, **input_dict}
 
         full_url = self.base_url + "/public/v1/query/get_wallet_address_balances"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
+    def get_wallet_authenticators(
+        self, input: GetWalletAuthenticatorsBody
+    ) -> GetWalletAuthenticatorsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/get_wallet_authenticators",
+            body,
+            GetWalletAuthenticatorsResponse,
+        )
+
+    def stamp_get_wallet_authenticators(
+        self, input: GetWalletAuthenticatorsBody
+    ) -> SignedRequest:
+        """Stamp a getWalletAuthenticators request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/get_wallet_authenticators"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -2126,6 +2234,42 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
         )
 
+    def get_fiat_off_ramp_quotes(
+        self, input: GetFiatOffRampQuotesBody
+    ) -> GetFiatOffRampQuotesResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/list_fiat_off_ramp_quotes",
+            body,
+            GetFiatOffRampQuotesResponse,
+        )
+
+    def stamp_get_fiat_off_ramp_quotes(
+        self, input: GetFiatOffRampQuotesBody
+    ) -> SignedRequest:
+        """Stamp a getFiatOffRampQuotes request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/list_fiat_off_ramp_quotes"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
     def list_fiat_on_ramp_credentials(
         self, input: ListFiatOnRampCredentialsBody
     ) -> ListFiatOnRampCredentialsResponse:
@@ -2155,6 +2299,74 @@ class TurnkeyClient:
         body = {"organizationId": organization_id, **input_dict}
 
         full_url = self.base_url + "/public/v1/query/list_fiat_on_ramp_credentials"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
+    def get_fiat_on_ramp_quotes(
+        self, input: GetFiatOnRampQuotesBody
+    ) -> GetFiatOnRampQuotesResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/list_fiat_on_ramp_quotes",
+            body,
+            GetFiatOnRampQuotesResponse,
+        )
+
+    def stamp_get_fiat_on_ramp_quotes(
+        self, input: GetFiatOnRampQuotesBody
+    ) -> SignedRequest:
+        """Stamp a getFiatOnRampQuotes request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/list_fiat_on_ramp_quotes"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.QUERY
+        )
+
+    def list_ip_allowlists(
+        self, input: ListIpAllowlistsBody
+    ) -> ListIpAllowlistsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        return self._request(
+            "/public/v1/query/list_ip_allowlists", body, ListIpAllowlistsResponse
+        )
+
+    def stamp_list_ip_allowlists(self, input: ListIpAllowlistsBody) -> SignedRequest:
+        """Stamp a listIpAllowlists request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+
+        body = {"organizationId": organization_id, **input_dict}
+
+        full_url = self.base_url + "/public/v1/query/list_ip_allowlists"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -3116,6 +3328,104 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def create_external_signer(
+        self, input: CreateExternalSignerBody
+    ) -> CreateExternalSignerResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_external_signer",
+            body,
+            "createExternalSignerResultV1",
+            CreateExternalSignerResponse,
+        )
+
+    def stamp_create_external_signer(
+        self, input: CreateExternalSignerBody
+    ) -> SignedRequest:
+        """Stamp a createExternalSigner request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_external_signer"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def create_fiat_off_ramp_session(
+        self, input: CreateFiatOffRampSessionBody
+    ) -> CreateFiatOffRampSessionResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_fiat_off_ramp_session",
+            body,
+            "createFiatOffRampSessionResult",
+            CreateFiatOffRampSessionResponse,
+        )
+
+    def stamp_create_fiat_off_ramp_session(
+        self, input: CreateFiatOffRampSessionBody
+    ) -> SignedRequest:
+        """Stamp a createFiatOffRampSession request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_fiat_off_ramp_session"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def create_fiat_on_ramp_credential(
         self, input: CreateFiatOnRampCredentialBody
     ) -> CreateFiatOnRampCredentialResponse:
@@ -3165,6 +3475,104 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def create_fiat_on_ramp_session(
+        self, input: CreateFiatOnRampSessionBody
+    ) -> CreateFiatOnRampSessionResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_fiat_on_ramp_session",
+            body,
+            "createFiatOnRampSessionResult",
+            CreateFiatOnRampSessionResponse,
+        )
+
+    def stamp_create_fiat_on_ramp_session(
+        self, input: CreateFiatOnRampSessionBody
+    ) -> SignedRequest:
+        """Stamp a createFiatOnRampSession request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_fiat_on_ramp_session"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def create_fiat_ramp_credential(
+        self, input: CreateFiatRampCredentialBody
+    ) -> CreateFiatRampCredentialResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_fiat_ramp_credential",
+            body,
+            "createFiatRampCredentialResult",
+            CreateFiatRampCredentialResponse,
+        )
+
+    def stamp_create_fiat_ramp_credential(
+        self, input: CreateFiatRampCredentialBody
+    ) -> SignedRequest:
+        """Stamp a createFiatRampCredential request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_fiat_ramp_credential"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def create_invitations(
         self, input: CreateInvitationsBody
     ) -> CreateInvitationsResponse:
@@ -3205,6 +3613,55 @@ class TurnkeyClient:
         }
 
         full_url = self.base_url + "/public/v1/submit/create_invitations"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def create_ip_allowlists(
+        self, input: CreateIpAllowlistsBody
+    ) -> CreateIpAllowlistsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_ip_allowlists",
+            body,
+            "createIpAllowlistsResult",
+            CreateIpAllowlistsResponse,
+        )
+
+    def stamp_create_ip_allowlists(
+        self, input: CreateIpAllowlistsBody
+    ) -> SignedRequest:
+        """Stamp a createIpAllowlists request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_ip_allowlists"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -4254,6 +4711,55 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def create_wallet_authenticators(
+        self, input: CreateWalletAuthenticatorsBody
+    ) -> CreateWalletAuthenticatorsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS",
+        }
+
+        return self._activity(
+            "/public/v1/submit/create_wallet_authenticators",
+            body,
+            "createWalletAuthenticatorsResult",
+            CreateWalletAuthenticatorsResponse,
+        )
+
+    def stamp_create_wallet_authenticators(
+        self, input: CreateWalletAuthenticatorsBody
+    ) -> SignedRequest:
+        """Stamp a createWalletAuthenticators request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/create_wallet_authenticators"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def create_webhook_endpoint(
         self, input: CreateWebhookEndpointBody
     ) -> CreateWebhookEndpointResponse:
@@ -4397,6 +4903,55 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def delete_external_signer(
+        self, input: DeleteExternalSignerBody
+    ) -> DeleteExternalSignerResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1",
+        }
+
+        return self._activity(
+            "/public/v1/submit/delete_external_signer",
+            body,
+            "deleteExternalSignerResultV1",
+            DeleteExternalSignerResponse,
+        )
+
+    def stamp_delete_external_signer(
+        self, input: DeleteExternalSignerBody
+    ) -> SignedRequest:
+        """Stamp a deleteExternalSigner request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/delete_external_signer"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def delete_fiat_on_ramp_credential(
         self, input: DeleteFiatOnRampCredentialBody
     ) -> DeleteFiatOnRampCredentialResponse:
@@ -4486,6 +5041,55 @@ class TurnkeyClient:
         }
 
         full_url = self.base_url + "/public/v1/submit/delete_invitation"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def delete_ip_allowlists(
+        self, input: DeleteIpAllowlistsBody
+    ) -> DeleteIpAllowlistsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS",
+        }
+
+        return self._activity(
+            "/public/v1/submit/delete_ip_allowlists",
+            body,
+            "deleteIpAllowlistsResult",
+            DeleteIpAllowlistsResponse,
+        )
+
+    def stamp_delete_ip_allowlists(
+        self, input: DeleteIpAllowlistsBody
+    ) -> SignedRequest:
+        """Stamp a deleteIpAllowlists request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/delete_ip_allowlists"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -5202,6 +5806,55 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def delete_wallet_authenticators(
+        self, input: DeleteWalletAuthenticatorsBody
+    ) -> DeleteWalletAuthenticatorsResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS",
+        }
+
+        return self._activity(
+            "/public/v1/submit/delete_wallet_authenticators",
+            body,
+            "deleteWalletAuthenticatorsResult",
+            DeleteWalletAuthenticatorsResponse,
+        )
+
+    def stamp_delete_wallet_authenticators(
+        self, input: DeleteWalletAuthenticatorsBody
+    ) -> SignedRequest:
+        """Stamp a deleteWalletAuthenticators request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/delete_wallet_authenticators"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def delete_wallets(self, input: DeleteWalletsBody) -> DeleteWalletsResponse:
         # Convert Pydantic model to dict
         input_dict = input.model_dump(by_alias=True, exclude_none=True)
@@ -5678,7 +6331,7 @@ class TurnkeyClient:
             "parameters": input_dict,
             "organizationId": organization_id,
             "timestampMs": timestamp_ms,
-            "type": "ACTIVITY_TYPE_EXECUTE_SWAP_V3",
+            "type": "ACTIVITY_TYPE_EXECUTE_SWAP_V4",
         }
 
         return self._activity(
@@ -5701,7 +6354,7 @@ class TurnkeyClient:
             "parameters": input_dict,
             "organizationId": organization_id,
             "timestampMs": timestamp_ms,
-            "type": "ACTIVITY_TYPE_EXECUTE_SWAP_V3",
+            "type": "ACTIVITY_TYPE_EXECUTE_SWAP_V4",
         }
 
         full_url = self.base_url + "/public/v1/submit/execute_swap"
@@ -6223,6 +6876,55 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def init_oauth2_authenticate(
+        self, input: InitOauth2AuthenticateBody
+    ) -> InitOauth2AuthenticateResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE",
+        }
+
+        return self._activity(
+            "/public/v1/submit/init_oauth2_authenticate",
+            body,
+            "initOauth2AuthenticateResult",
+            InitOauth2AuthenticateResponse,
+        )
+
+    def stamp_init_oauth2_authenticate(
+        self, input: InitOauth2AuthenticateBody
+    ) -> SignedRequest:
+        """Stamp a initOauth2Authenticate request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/init_oauth2_authenticate"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def init_otp(self, input: InitOtpBody) -> InitOtpResponse:
         # Convert Pydantic model to dict
         input_dict = input.model_dump(by_alias=True, exclude_none=True)
@@ -6359,6 +7061,48 @@ class TurnkeyClient:
             url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
         )
 
+    def mint_jwt(self, input: MintJwtBody) -> MintJwtResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_MINT_JWT",
+        }
+
+        return self._activity(
+            "/public/v1/submit/mint_jwt", body, "mintJwtResult", MintJwtResponse
+        )
+
+    def stamp_mint_jwt(self, input: MintJwtBody) -> SignedRequest:
+        """Stamp a mintJwt request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_MINT_JWT",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/mint_jwt"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
     def oauth(self, input: OauthBody) -> OauthResponse:
         # Convert Pydantic model to dict
         input_dict = input.model_dump(by_alias=True, exclude_none=True)
@@ -6414,7 +7158,7 @@ class TurnkeyClient:
             "parameters": input_dict,
             "organizationId": organization_id,
             "timestampMs": timestamp_ms,
-            "type": "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE",
+            "type": "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2",
         }
 
         return self._activity(
@@ -6437,7 +7181,7 @@ class TurnkeyClient:
             "parameters": input_dict,
             "organizationId": organization_id,
             "timestampMs": timestamp_ms,
-            "type": "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE",
+            "type": "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2",
         }
 
         full_url = self.base_url + "/public/v1/submit/oauth2_authenticate"
@@ -6945,6 +7689,55 @@ class TurnkeyClient:
         }
 
         full_url = self.base_url + "/public/v1/submit/set_ip_allowlist"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def set_ip_allowlist_enforcement(
+        self, input: SetIpAllowlistEnforcementBody
+    ) -> SetIpAllowlistEnforcementResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT",
+        }
+
+        return self._activity(
+            "/public/v1/submit/set_ip_allowlist_enforcement",
+            body,
+            "setIpAllowlistEnforcementResult",
+            SetIpAllowlistEnforcementResponse,
+        )
+
+    def stamp_set_ip_allowlist_enforcement(
+        self, input: SetIpAllowlistEnforcementBody
+    ) -> SignedRequest:
+        """Stamp a setIpAllowlistEnforcement request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/set_ip_allowlist_enforcement"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -7513,6 +8306,104 @@ class TurnkeyClient:
         }
 
         full_url = self.base_url + "/public/v1/submit/update_fiat_on_ramp_credential"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def update_fiat_ramp_credential(
+        self, input: UpdateFiatRampCredentialBody
+    ) -> UpdateFiatRampCredentialResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL",
+        }
+
+        return self._activity(
+            "/public/v1/submit/update_fiat_ramp_credential",
+            body,
+            "updateFiatRampCredentialResult",
+            UpdateFiatRampCredentialResponse,
+        )
+
+    def stamp_update_fiat_ramp_credential(
+        self, input: UpdateFiatRampCredentialBody
+    ) -> SignedRequest:
+        """Stamp a updateFiatRampCredential request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/update_fiat_ramp_credential"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def update_ip_allowlist_rules(
+        self, input: UpdateIpAllowlistRulesBody
+    ) -> UpdateIpAllowlistRulesResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES",
+        }
+
+        return self._activity(
+            "/public/v1/submit/update_ip_allowlist_rules",
+            body,
+            "updateIpAllowlistRulesResult",
+            UpdateIpAllowlistRulesResponse,
+        )
+
+    def stamp_update_ip_allowlist_rules(
+        self, input: UpdateIpAllowlistRulesBody
+    ) -> SignedRequest:
+        """Stamp a updateIpAllowlistRules request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/update_ip_allowlist_rules"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 
@@ -8311,6 +9202,55 @@ class TurnkeyClient:
         }
 
         full_url = self.base_url + "/public/v1/submit/verify_otp"
+        body_str = self._serialize_body(body)
+        stamp = self.stamper.stamp(body_str)
+
+        return SignedRequest(
+            url=full_url, body=body_str, stamp=stamp, type=RequestType.ACTIVITY
+        )
+
+    def verify_wallet_authenticator(
+        self, input: VerifyWalletAuthenticatorBody
+    ) -> VerifyWalletAuthenticatorResponse:
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR",
+        }
+
+        return self._activity(
+            "/public/v1/submit/verify_wallet_authenticator",
+            body,
+            "verifyWalletAuthenticatorResult",
+            VerifyWalletAuthenticatorResponse,
+        )
+
+    def stamp_verify_wallet_authenticator(
+        self, input: VerifyWalletAuthenticatorBody
+    ) -> SignedRequest:
+        """Stamp a verifyWalletAuthenticator request without sending it."""
+
+        # Convert Pydantic model to dict
+        input_dict = input.model_dump(by_alias=True, exclude_none=True)
+
+        organization_id = input_dict.pop("organizationId", self.organization_id)
+        timestamp_ms = input_dict.pop("timestampMs", str(int(time.time() * 1000)))
+
+        body = {
+            "parameters": input_dict,
+            "organizationId": organization_id,
+            "timestampMs": timestamp_ms,
+            "type": "ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR",
+        }
+
+        full_url = self.base_url + "/public/v1/submit/verify_wallet_authenticator"
         body_str = self._serialize_body(body)
         stamp = self.stamper.stamp(body_str)
 

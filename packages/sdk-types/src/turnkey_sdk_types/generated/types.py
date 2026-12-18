@@ -214,6 +214,24 @@ class immutablecommonv1PolicyEvaluation(TurnkeyBaseModel):
     outcome: Optional[v1Outcome] = Field(default=None)
 
 
+class immutablemodelsv1SignatureScheme(str, Enum):
+    SIGNATURE_SCHEME_TK_API_P256 = "SIGNATURE_SCHEME_TK_API_P256"
+    SIGNATURE_SCHEME_TK_WEBAUTHN = "SIGNATURE_SCHEME_TK_WEBAUTHN"
+    SIGNATURE_SCHEME_TK_QUORUM_P256 = "SIGNATURE_SCHEME_TK_QUORUM_P256"
+    SIGNATURE_SCHEME_TK_API_SECP256K1 = "SIGNATURE_SCHEME_TK_API_SECP256K1"
+    SIGNATURE_SCHEME_TK_API_ED25519 = "SIGNATURE_SCHEME_TK_API_ED25519"
+    SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191 = (
+        "SIGNATURE_SCHEME_TK_API_SECP256K1_EIP191"
+    )
+    SIGNATURE_SCHEME_TK_ATTESTED_P256 = "SIGNATURE_SCHEME_TK_ATTESTED_P256"
+    SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY = (
+        "SIGNATURE_SCHEME_TK_QUORUM_P256_SIGNING_KEY"
+    )
+    SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256 = "SIGNATURE_SCHEME_TK_SIGNED_BLOB_P256"
+    SIGNATURE_SCHEME_TK_API_ML_DSA_44 = "SIGNATURE_SCHEME_TK_API_ML_DSA_44"
+    SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256 = "SIGNATURE_SCHEME_EXTERNAL_SIGNER_P256"
+
+
 class protobufAny(TurnkeyBaseModel):
     type: Optional[str] = Field(default=None, alias="@type")
 
@@ -526,14 +544,20 @@ class v1ActivityType(str, Enum):
     ACTIVITY_TYPE_CREATE_SWAP_QUOTE = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE"
     ACTIVITY_TYPE_IMPORT_SECRETS = "ACTIVITY_TYPE_IMPORT_SECRETS"
     ACTIVITY_TYPE_EXPORT_SECRETS = "ACTIVITY_TYPE_EXPORT_SECRETS"
-    ACTIVITY_TYPE_CREATE_VELOCITY_CONTROL = "ACTIVITY_TYPE_CREATE_VELOCITY_CONTROL"
-    ACTIVITY_TYPE_DELETE_VELOCITY_CONTROLS = "ACTIVITY_TYPE_DELETE_VELOCITY_CONTROLS"
+    ACTIVITY_TYPE_CREATE_USAGE_CONTROL = "ACTIVITY_TYPE_CREATE_USAGE_CONTROL"
+    ACTIVITY_TYPE_DELETE_USAGE_CONTROLS = "ACTIVITY_TYPE_DELETE_USAGE_CONTROLS"
     ACTIVITY_TYPE_UPDATE_PAYMENT_METHOD = "ACTIVITY_TYPE_UPDATE_PAYMENT_METHOD"
     ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V2 = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V2"
     ACTIVITY_TYPE_EXECUTE_SWAP_V3 = "ACTIVITY_TYPE_EXECUTE_SWAP_V3"
     ACTIVITY_TYPE_DELETE_SECRETS = "ACTIVITY_TYPE_DELETE_SECRETS"
     ACTIVITY_TYPE_EARN_CLAIM_REWARDS = "ACTIVITY_TYPE_EARN_CLAIM_REWARDS"
     ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3 = "ACTIVITY_TYPE_CREATE_SWAP_QUOTE_V3"
+    ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V9 = (
+        "ACTIVITY_TYPE_CREATE_SUB_ORGANIZATION_V9"
+    )
+    ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR = (
+        "ACTIVITY_TYPE_VERIFY_WALLET_AUTHENTICATOR"
+    )
     ACTIVITY_TYPE_UPSERT_SWAP_FEE_SPONSORSHIP_LIMIT_CONFIG = (
         "ACTIVITY_TYPE_UPSERT_SWAP_FEE_SPONSORSHIP_LIMIT_CONFIG"
     )
@@ -543,6 +567,51 @@ class v1ActivityType(str, Enum):
     ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION = (
         "ACTIVITY_TYPE_CREATE_FIAT_ON_RAMP_SESSION"
     )
+    ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION = (
+        "ACTIVITY_TYPE_CREATE_FIAT_OFF_RAMP_SESSION"
+    )
+    ACTIVITY_TYPE_ENABLE_SMS_FOR_COUNTRIES = "ACTIVITY_TYPE_ENABLE_SMS_FOR_COUNTRIES"
+    ACTIVITY_TYPE_DISABLE_SMS_FOR_COUNTRIES = "ACTIVITY_TYPE_DISABLE_SMS_FOR_COUNTRIES"
+    ACTIVITY_TYPE_EXECUTE_SWAP_V4 = "ACTIVITY_TYPE_EXECUTE_SWAP_V4"
+    ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS = (
+        "ACTIVITY_TYPE_CREATE_WALLET_AUTHENTICATORS"
+    )
+    ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS = (
+        "ACTIVITY_TYPE_DELETE_WALLET_AUTHENTICATORS"
+    )
+    ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL = (
+        "ACTIVITY_TYPE_CREATE_FIAT_RAMP_CREDENTIAL"
+    )
+    ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL = (
+        "ACTIVITY_TYPE_UPDATE_FIAT_RAMP_CREDENTIAL"
+    )
+    ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1 = "ACTIVITY_TYPE_CREATE_EXTERNAL_SIGNER_V1"
+    ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1 = "ACTIVITY_TYPE_DELETE_EXTERNAL_SIGNER_V1"
+    ACTIVITY_TYPE_MINT_JWT = "ACTIVITY_TYPE_MINT_JWT"
+    ACTIVITY_TYPE_ADD_NOTIFICATION_DOMAINS = "ACTIVITY_TYPE_ADD_NOTIFICATION_DOMAINS"
+    ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS = (
+        "ACTIVITY_TYPE_DELETE_NOTIFICATION_DOMAINS"
+    )
+    ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE = "ACTIVITY_TYPE_INIT_OAUTH2_AUTHENTICATE"
+    ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2 = "ACTIVITY_TYPE_OAUTH2_AUTHENTICATE_V2"
+    ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS = "ACTIVITY_TYPE_CREATE_IP_ALLOWLISTS"
+    ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES = "ACTIVITY_TYPE_UPDATE_IP_ALLOWLIST_RULES"
+    ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT = (
+        "ACTIVITY_TYPE_SET_IP_ALLOWLIST_ENFORCEMENT"
+    )
+    ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS = "ACTIVITY_TYPE_DELETE_IP_ALLOWLISTS"
+    ACTIVITY_TYPE_VERIFY_OTP_V3 = "ACTIVITY_TYPE_VERIFY_OTP_V3"
+    ACTIVITY_TYPE_TRON_SEND_TRANSACTION = "ACTIVITY_TYPE_TRON_SEND_TRANSACTION"
+
+
+class v1AddNotificationDomainsIntent(TurnkeyBaseModel):
+    domains: List[str] = Field(
+        description="Bare domains to allow in notification links, such as example.com. Between 1 and 50."
+    )
+
+
+class v1AddNotificationDomainsResult(TurnkeyBaseModel):
+    pass
 
 
 class v1AddressFormat(str, Enum):
@@ -604,6 +673,7 @@ class v1ApiKeyCurve(str, Enum):
     API_KEY_CURVE_P256 = "API_KEY_CURVE_P256"
     API_KEY_CURVE_SECP256K1 = "API_KEY_CURVE_SECP256K1"
     API_KEY_CURVE_ED25519 = "API_KEY_CURVE_ED25519"
+    API_KEY_CURVE_ML_DSA_44 = "API_KEY_CURVE_ML_DSA_44"
 
 
 class v1ApiKeyParamsV2(TurnkeyBaseModel):
@@ -763,6 +833,8 @@ class v1AuthenticationType(str, Enum):
     AUTHENTICATION_TYPE_API_KEY = "AUTHENTICATION_TYPE_API_KEY"
     AUTHENTICATION_TYPE_OAUTH = "AUTHENTICATION_TYPE_OAUTH"
     AUTHENTICATION_TYPE_SESSION = "AUTHENTICATION_TYPE_SESSION"
+    AUTHENTICATION_TYPE_WALLET = "AUTHENTICATION_TYPE_WALLET"
+    AUTHENTICATION_TYPE_EXTERNAL_SIGNER = "AUTHENTICATION_TYPE_EXTERNAL_SIGNER"
 
 
 class v1Authenticator(TurnkeyBaseModel):
@@ -826,6 +898,7 @@ class v1AuthenticatorTransport(str, Enum):
     AUTHENTICATOR_TRANSPORT_NFC = "AUTHENTICATOR_TRANSPORT_NFC"
     AUTHENTICATOR_TRANSPORT_USB = "AUTHENTICATOR_TRANSPORT_USB"
     AUTHENTICATOR_TRANSPORT_HYBRID = "AUTHENTICATOR_TRANSPORT_HYBRID"
+    AUTHENTICATOR_TRANSPORT_SMART_CARD = "AUTHENTICATOR_TRANSPORT_SMART_CARD"
 
 
 class v1BootProof(TurnkeyBaseModel):
@@ -849,6 +922,10 @@ class v1BootProof(TurnkeyBaseModel):
     createdAt: externaldatav1Timestamp
     qosManifestVersion: Optional[str] = Field(
         default=None, description="QOS manifest schema version."
+    )
+    quorumKeyAttestationSignatureHex: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded Signer quorum-key signature over the domain-separated AWS attestation document.",
     )
 
 
@@ -922,6 +999,10 @@ class v1Config(TurnkeyBaseModel):
     quorum: Optional[externaldatav1Quorum] = Field(default=None)
 
 
+class v1Confirmation(TurnkeyBaseModel):
+    jwk: v1JsonWebKey = Field(description="Ephemeral P-256 public key.")
+
+
 class v1CreateApiKeysIntent(TurnkeyBaseModel):
     apiKeys: List[apiApiKeyParams] = Field(description="A list of API Keys.")
     userId: str = Field(description="Unique identifier for a given User.")
@@ -988,6 +1069,64 @@ class v1CreateAuthenticatorsResult(TurnkeyBaseModel):
     authenticatorIds: List[str] = Field(description="A list of Authenticator IDs.")
 
 
+class v1CreateExternalSignerIntentV1(TurnkeyBaseModel):
+    name: str = Field(
+        description="Human-readable name for the external signer. Must be between 1 and 256 characters."
+    )
+    publicKey: str = Field(description="Hex-encoded public key of the external signer.")
+
+
+class v1CreateExternalSignerRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateExternalSignerIntentV1
+
+
+class v1CreateExternalSignerResultV1(TurnkeyBaseModel):
+    publicKey: str = Field(
+        description="Hex-encoded public key of the created external signer."
+    )
+
+
+class v1CreateFiatOffRampSessionIntent(TurnkeyBaseModel):
+    quoteId: str = Field(
+        description="Identifier of a saved fiat off-ramp quote. Returned by GetFiatOffRampQuotes."
+    )
+    walletAddress: str = Field(
+        description="Wallet address for this sale. Coinbase uses it as the source address. MoonPay uses it as the refund address; the user deposits the crypto to MoonPay separately."
+    )
+    redirectUrl: Optional[str] = Field(
+        default=None,
+        description="URL the provider redirects to after the user submits the sell. Required when the saved quote is from Coinbase. When set for MoonPay, it is included in the signed sell URL so MoonPay can append the deposit address.",
+    )
+
+
+class v1CreateFiatOffRampSessionRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateFiatOffRampSessionIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1CreateFiatOffRampSessionResult(TurnkeyBaseModel):
+    offRampUrl: str = Field(
+        description="URL of the fiat off-ramp session for the saved quote."
+    )
+    offRampTransactionId: str = Field(
+        description="Unique identifier used to retrieve transaction statuses for a given fiat off-ramp flow."
+    )
+
+
 class v1CreateFiatOnRampCredentialIntent(TurnkeyBaseModel):
     onrampProvider: v1FiatOnRampProvider = Field(
         description="The fiat on-ramp provider"
@@ -1031,11 +1170,23 @@ class v1CreateFiatOnRampCredentialResult(TurnkeyBaseModel):
 
 class v1CreateFiatOnRampSessionIntent(TurnkeyBaseModel):
     quoteId: str = Field(
-        description="Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuote."
+        description="Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuotes."
     )
     walletAddress: str = Field(
         description="Destination wallet address for the buy transaction."
     )
+
+
+class v1CreateFiatOnRampSessionRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateFiatOnRampSessionIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
 
 
 class v1CreateFiatOnRampSessionResult(TurnkeyBaseModel):
@@ -1044,6 +1195,37 @@ class v1CreateFiatOnRampSessionResult(TurnkeyBaseModel):
     )
     onRampTransactionId: str = Field(
         description="Unique identifier used to retrieve transaction statuses for a given fiat on-ramp flow."
+    )
+
+
+class v1CreateFiatRampCredentialIntent(TurnkeyBaseModel):
+    provider: v1FiatRampProvider = Field(description="The fiat ramp provider")
+    apiKey: str = Field(
+        description="Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID"
+    )
+    encryptedSecret: str = Field(
+        description="Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key"
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None, description="If the credential is a sandbox credential"
+    )
+
+
+class v1CreateFiatRampCredentialRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateFiatRampCredentialIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1CreateFiatRampCredentialResult(TurnkeyBaseModel):
+    credentialId: str = Field(
+        description="Unique identifier of the fiat ramp credential that was created"
     )
 
 
@@ -1065,6 +1247,26 @@ class v1CreateInvitationsRequest(TurnkeyBaseModel):
 
 class v1CreateInvitationsResult(TurnkeyBaseModel):
     invitationIds: List[str] = Field(description="A list of Invitation IDs")
+
+
+class v1CreateIpAllowlistsIntent(TurnkeyBaseModel):
+    allowlists: List[v1IpAllowlistParams] = Field(description="Policies to create.")
+
+
+class v1CreateIpAllowlistsRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateIpAllowlistsIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1CreateIpAllowlistsResult(TurnkeyBaseModel):
+    allowlistIds: List[str] = Field(description="Identifiers of the created policies.")
 
 
 class v1CreateMfaPolicyIntent(TurnkeyBaseModel):
@@ -1306,7 +1508,11 @@ class v1CreatePrivateKeysIntentV2(TurnkeyBaseModel):
     privateKeys: List[v1PrivateKeyParams] = Field(description="A list of Private Keys.")
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for creating the private keys.",
+        description="The public key of the external signer to use for creating the private keys. Only needed for external signer requests.",
+    )
+    externalSignerWrappingKeyId: Optional[str] = Field(
+        default=None,
+        description="The object ID of the wrapping key the external signer will use when creating the private keys. Only needed for external signer requests.",
     )
 
 
@@ -1329,6 +1535,12 @@ class v1CreatePrivateKeysResult(TurnkeyBaseModel):
 class v1CreatePrivateKeysResultV2(TurnkeyBaseModel):
     privateKeys: List[v1PrivateKeyResult] = Field(
         description="A list of Private Key IDs and addresses."
+    )
+    externalSignerEncryptedPrivateKeys: Optional[
+        List[v1ExternalSignerEncryptedPrivateKey]
+    ] = Field(
+        default=None,
+        description="For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.",
     )
 
 
@@ -1658,6 +1870,39 @@ class v1CreateSubOrganizationIntentV8(TurnkeyBaseModel):
     )
 
 
+class v1CreateSubOrganizationIntentV9(TurnkeyBaseModel):
+    subOrganizationName: str = Field(description="Name for this sub-organization")
+    rootUsers: List[v1RootUserParamsV6] = Field(
+        description="Root users to create within this sub-organization"
+    )
+    rootQuorumThreshold: int = Field(
+        description="The threshold of unique approvals to reach root quorum. This value must be less than or equal to the number of root users"
+    )
+    wallet: Optional[v1WalletParams] = Field(
+        default=None, description="The wallet to create for the sub-organization"
+    )
+    disableEmailRecovery: Optional[bool] = Field(
+        default=None, description="Disable email recovery for the sub-organization"
+    )
+    disableEmailAuth: Optional[bool] = Field(
+        default=None, description="Disable email auth for the sub-organization"
+    )
+    disableSmsAuth: Optional[bool] = Field(
+        default=None, description="Disable OTP SMS auth for the sub-organization"
+    )
+    disableOtpEmailAuth: Optional[bool] = Field(
+        default=None, description="Disable OTP email auth for the sub-organization"
+    )
+    verificationToken: Optional[str] = Field(
+        default=None,
+        description="Signed JWT containing a unique id, expiry, verification type, contact",
+    )
+    clientSignature: Optional[v1ClientSignature] = Field(
+        default=None,
+        description="Optional signature proving authorization for this sub-organization creation. The signature is over the verification token ID and the root user parameters for the root user associated with the verification token. Only required if a public key was provided during the verification step.",
+    )
+
+
 class v1CreateSubOrganizationRequest(TurnkeyBaseModel):
     type: str
     timestampMs: str = Field(
@@ -1708,6 +1953,12 @@ class v1CreateSubOrganizationResultV7(TurnkeyBaseModel):
 
 
 class v1CreateSubOrganizationResultV8(TurnkeyBaseModel):
+    subOrganizationId: str
+    wallet: Optional[v1WalletResult] = Field(default=None)
+    rootUserIds: Optional[List[str]] = Field(default=None)
+
+
+class v1CreateSubOrganizationResultV9(TurnkeyBaseModel):
     subOrganizationId: str
     wallet: Optional[v1WalletResult] = Field(default=None)
     rootUserIds: Optional[List[str]] = Field(default=None)
@@ -1766,11 +2017,15 @@ class v1CreateSwapQuoteIntentV3(TurnkeyBaseModel):
     )
     feeSponsorship: Optional[bool] = Field(
         default=None,
-        description="When true, Turnkey pays the provider fees for this swap and invoices them to the billing parent organization. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
+        description="When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
     )
     fixedRate: Optional[bool] = Field(
         default=None,
         description="When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.",
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.",
     )
 
 
@@ -1826,6 +2081,14 @@ class v1CreateTvcAppIntent(TurnkeyBaseModel):
     enableDebugModeDeployments: Optional[bool] = Field(
         default=None,
         description="When true, this app may create deployments in debug-mode. Debug-mode deployments expose logs and emit zero'd attestation PCRs, so remote attestation cannot succeed. Cannot be changed after app creation. Setting this true means the app's quorum key is considered permanently insecure, and a new app with a fresh quorum key must be created. Default if not provided: false.",
+    )
+    region: Optional[str] = Field(
+        default=None,
+        description="AWS region in which to place this TVC application. Allowed values: us-east-1, ap-southeast-1. Default if not provided: us-east-1.",
+    )
+    enableStaticEgressIps: Optional[bool] = Field(
+        default=None,
+        description="Enables static egress IPs for this TVC app. Requires enableEgress to be true. Set at app creation. Default if not provided: false.",
     )
 
 
@@ -1902,6 +2165,9 @@ class v1CreateTvcDeploymentIntent(TurnkeyBaseModel):
     )
     instanceSizeRam: Optional[int] = Field(
         default=None, description="Optional desired instance memory size in GiB."
+    )
+    qosManifest: Optional[str] = Field(
+        default=None, description="Optional client-generated QOS manifest."
     )
 
 
@@ -2020,6 +2286,27 @@ class v1CreateTvcQuorumKeyResult(TurnkeyBaseModel):
     )
 
 
+class v1CreateUsageControlIntent(TurnkeyBaseModel):
+    name: str = Field(description="Human-readable name for the Usage Control.")
+    dataSource: v1UsageControlDataSource = Field(
+        description="Data source for the Usage Control."
+    )
+    budget: v1UsageControlBudget = Field(
+        description="Aggregation expression that the Usage Control evaluates."
+    )
+    identifier: str = Field(
+        description="Identifier for the Usage Control. Policies reference it as `controls.<identifier>`. It must be unique within the Organization."
+    )
+    appliesTo: Optional[v1UsageControlScope] = Field(
+        default=None,
+        description="Scope of the Usage Control. Defines the boundaries within which the Usage Control operates.",
+    )
+
+
+class v1CreateUsageControlResult(TurnkeyBaseModel):
+    usageControlId: str
+
+
 class v1CreateUserTagIntent(TurnkeyBaseModel):
     userTagName: str = Field(description="Human-readable name for a User Tag.")
     userIds: List[str] = Field(description="A list of User IDs.")
@@ -2074,23 +2361,6 @@ class v1CreateUsersResult(TurnkeyBaseModel):
     userIds: List[str] = Field(description="A list of User IDs.")
 
 
-class v1CreateVelocityControlIntent(TurnkeyBaseModel):
-    name: str = Field(description="Human-readable name for the Velocity Control.")
-    dataSource: v1VelocityControlDataSource = Field(
-        description="Data source for the Velocity Control."
-    )
-    aggregation: v1VelocityControlAggregation = Field(
-        description="Aggregation expression that the Velocity Control evaluates."
-    )
-    identifier: str = Field(
-        description="Identifier for the Velocity Control. Policies reference it as `controls.<identifier>`. It must be unique within the Organization."
-    )
-
-
-class v1CreateVelocityControlResult(TurnkeyBaseModel):
-    velocityControlId: str
-
-
 class v1CreateWalletAccountsIntent(TurnkeyBaseModel):
     walletId: str = Field(description="Unique identifier for a given Wallet.")
     accounts: List[v1WalletAccountParams] = Field(
@@ -2116,6 +2386,33 @@ class v1CreateWalletAccountsRequest(TurnkeyBaseModel):
 
 class v1CreateWalletAccountsResult(TurnkeyBaseModel):
     addresses: List[str] = Field(description="A list of derived addresses.")
+
+
+class v1CreateWalletAuthenticatorsIntent(TurnkeyBaseModel):
+    userId: str = Field(
+        description="The ID of the User to add wallet authenticators to."
+    )
+    walletAuthenticators: List[v1WalletAuthenticatorParams] = Field(
+        description="Wallet authenticators to add. Each entry is a type, address, and domain. verification_token is optional."
+    )
+
+
+class v1CreateWalletAuthenticatorsRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1CreateWalletAuthenticatorsIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1CreateWalletAuthenticatorsResult(TurnkeyBaseModel):
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators created."
+    )
 
 
 class v1CreateWalletIntent(TurnkeyBaseModel):
@@ -2192,6 +2489,7 @@ class v1CredentialType(str, Enum):
     )
     CREDENTIAL_TYPE_OAUTH_KEY_P256 = "CREDENTIAL_TYPE_OAUTH_KEY_P256"
     CREDENTIAL_TYPE_LOGIN = "CREDENTIAL_TYPE_LOGIN"
+    CREDENTIAL_TYPE_API_KEY_ML_DSA_44 = "CREDENTIAL_TYPE_API_KEY_ML_DSA_44"
 
 
 class v1Curve(str, Enum):
@@ -2253,6 +2551,33 @@ class v1DeleteAuthenticatorsResult(TurnkeyBaseModel):
     )
 
 
+class v1DeleteExternalSignerIntentV1(TurnkeyBaseModel):
+    publicKey: str = Field(
+        description="Hex-encoded public key of the external signer to delete. The external signer must belong to the organization."
+    )
+    deleteWithoutExport: Optional[bool] = Field(
+        default=None,
+        description="Optional parameter for deleting the external signer along with the wrapped keys it generated, including keys owned by other organizations in its family. Turnkey stores a copy of these wrapped keys; the operator must keep its own backup, or the keys are permanently lost.",
+    )
+
+
+class v1DeleteExternalSignerRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1DeleteExternalSignerIntentV1
+
+
+class v1DeleteExternalSignerResultV1(TurnkeyBaseModel):
+    publicKey: str = Field(
+        description="Hex-encoded public key of the deleted external signer."
+    )
+
+
 class v1DeleteFiatOnRampCredentialIntent(TurnkeyBaseModel):
     fiatOnrampCredentialId: str = Field(
         description="The ID of the fiat on-ramp credential to delete"
@@ -2299,6 +2624,26 @@ class v1DeleteInvitationResult(TurnkeyBaseModel):
     invitationId: str = Field(description="Unique identifier for a given Invitation.")
 
 
+class v1DeleteIpAllowlistsIntent(TurnkeyBaseModel):
+    allowlistIds: List[str] = Field(description="Policies to delete, with their CIDRs.")
+
+
+class v1DeleteIpAllowlistsRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1DeleteIpAllowlistsIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1DeleteIpAllowlistsResult(TurnkeyBaseModel):
+    pass
+
+
 class v1DeleteMfaPolicyIntent(TurnkeyBaseModel):
     userId: str = Field(description="The ID of the User to delete the MFA Policy from.")
     mfaPolicyId: str = Field(description="Unique identifier for a given MFA Policy.")
@@ -2317,6 +2662,16 @@ class v1DeleteMfaPolicyRequest(TurnkeyBaseModel):
 
 class v1DeleteMfaPolicyResult(TurnkeyBaseModel):
     mfaPolicyId: str = Field(description="Unique identifier for a given MFA Policy.")
+
+
+class v1DeleteNotificationDomainsIntent(TurnkeyBaseModel):
+    domains: List[str] = Field(
+        description="Bare domains to remove from notification links, such as example.com. Between 1 and 50."
+    )
+
+
+class v1DeleteNotificationDomainsResult(TurnkeyBaseModel):
+    pass
 
 
 class v1DeleteOauth2CredentialIntent(TurnkeyBaseModel):
@@ -2593,6 +2948,18 @@ class v1DeleteTvcDeploymentResult(TurnkeyBaseModel):
     )
 
 
+class v1DeleteUsageControlsIntent(TurnkeyBaseModel):
+    usageControlIds: List[str] = Field(
+        description="List of 1 to 32 unique identifiers for Usage Controls within an Organization."
+    )
+
+
+class v1DeleteUsageControlsResult(TurnkeyBaseModel):
+    usageControlIds: List[str] = Field(
+        description="A list of unique identifiers for the deleted Usage Controls."
+    )
+
+
 class v1DeleteUserTagsIntent(TurnkeyBaseModel):
     userTagIds: List[str] = Field(description="A list of User Tag IDs.")
 
@@ -2634,18 +3001,6 @@ class v1DeleteUsersResult(TurnkeyBaseModel):
     userIds: List[str] = Field(description="A list of User IDs.")
 
 
-class v1DeleteVelocityControlsIntent(TurnkeyBaseModel):
-    velocityControlIds: List[str] = Field(
-        description="List of 1 to 32 unique identifiers for Velocity Controls within an Organization."
-    )
-
-
-class v1DeleteVelocityControlsResult(TurnkeyBaseModel):
-    velocityControlIds: List[str] = Field(
-        description="A list of unique identifiers for the deleted Velocity Controls."
-    )
-
-
 class v1DeleteWalletAccountsIntent(TurnkeyBaseModel):
     walletAccountIds: List[str] = Field(
         description="List of unique identifiers for wallet accounts within an organization"
@@ -2671,6 +3026,33 @@ class v1DeleteWalletAccountsRequest(TurnkeyBaseModel):
 class v1DeleteWalletAccountsResult(TurnkeyBaseModel):
     walletAccountIds: List[str] = Field(
         description="A list of wallet account unique identifiers that were removed"
+    )
+
+
+class v1DeleteWalletAuthenticatorsIntent(TurnkeyBaseModel):
+    userId: str = Field(
+        description="The ID of the User to remove wallet authenticators from."
+    )
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators to delete."
+    )
+
+
+class v1DeleteWalletAuthenticatorsRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1DeleteWalletAuthenticatorsIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1DeleteWalletAuthenticatorsResult(TurnkeyBaseModel):
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators deleted."
     )
 
 
@@ -2756,6 +3138,16 @@ class v1DisablePrivateKeyResult(TurnkeyBaseModel):
     privateKeyId: str = Field(description="Unique identifier for a given Private Key.")
 
 
+class v1DisableSmsForCountriesIntent(TurnkeyBaseModel):
+    isoCodes: List[str] = Field(
+        description="ISO 3166-1 alpha-2 country codes to remove from the SMS allowlist, such as US or CA. Must contain between 1 and 300 codes. This activity only removes countries."
+    )
+
+
+class v1DisableSmsForCountriesResult(TurnkeyBaseModel):
+    pass
+
+
 class v1EarnClaimRewardsIntent(TurnkeyBaseModel):
     signWith: str = Field(
         description="A Turnkey-managed wallet address the rewards are attributed to. The claim transaction is signed by this wallet and the Merkl Distributor transfers every reward token to it."
@@ -2765,6 +3157,10 @@ class v1EarnClaimRewardsIntent(TurnkeyBaseModel):
     )
     sponsor: Optional[bool] = Field(
         default=None, description="Whether to sponsor this transaction via Gas Station."
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
     )
 
 
@@ -2839,6 +3235,10 @@ class v1EarnDepositIntent(TurnkeyBaseModel):
     sponsor: Optional[bool] = Field(
         default=None, description="Whether to sponsor this transaction via Gas Station."
     )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
+    )
 
 
 class v1EarnDepositRequest(TurnkeyBaseModel):
@@ -2876,7 +3276,7 @@ class v1EarnEnabledVault(TurnkeyBaseModel):
     )
     apyPct: Optional[str] = Field(
         default=None,
-        description="Gross annual percentage yield, expressed as a decimal fraction (before fees).",
+        description="Gross annual percentage yield including protocol rewards, expressed as a decimal fraction (before fees).",
     )
     totalDeposited: Optional[str] = Field(
         default=None,
@@ -2888,7 +3288,7 @@ class v1EarnEnabledVault(TurnkeyBaseModel):
     )
     netApyPct: Optional[str] = Field(
         default=None,
-        description="Annual percentage yield net of fees, expressed as a decimal fraction.",
+        description="Annual percentage yield net of fees, expressed as a decimal fraction. Fees apply to the non-reward portion only; rewards_apy_pct passes through untouched.",
     )
     clientFeeBps: Optional[str] = Field(
         default=None, description="Client fee taken on yield, in basis points."
@@ -2947,6 +3347,10 @@ class v1EarnEnabledVault(TurnkeyBaseModel):
     )
     deployError: Optional[str] = Field(
         default=None, description="Failure detail when deploy_status is FAILED."
+    )
+    rewardsApyPct: Optional[str] = Field(
+        default=None,
+        description="The protocol-reward portion of apy_pct (e.g. Merkl campaigns), expressed as a decimal fraction.",
     )
 
 
@@ -3130,7 +3534,7 @@ class v1EarnVault(TurnkeyBaseModel):
     )
     apyPct: Optional[str] = Field(
         default=None,
-        description="Current annual percentage yield, expressed as a decimal fraction (e.g., '0.0812' for 8.12%).",
+        description="Gross annual percentage yield including protocol rewards, expressed as a decimal fraction (e.g., '0.0812' for 8.12%).",
     )
     enabled: Optional[bool] = Field(
         default=None, description="Whether the organization has enabled this vault."
@@ -3162,6 +3566,10 @@ class v1EarnVault(TurnkeyBaseModel):
     forceDeallocatableLiquidityDisplay: Optional[v1EarnValueDisplay] = Field(
         default=None,
         description="Normalized force-deallocatable liquidity values for display purposes only (usd + crypto). Do not do arithmetic with these; use force_deallocatable_liquidity instead.",
+    )
+    rewardsApyPct: Optional[str] = Field(
+        default=None,
+        description="The protocol-reward portion of apy_pct (e.g. Merkl campaigns), expressed as a decimal fraction.",
     )
 
 
@@ -3211,6 +3619,10 @@ class v1EarnWithdrawIntent(TurnkeyBaseModel):
     )
     amountValue: str = Field(
         description="The amount of the underlying asset to withdraw, in raw on-chain units. Pass 'MAX' to withdraw the entire position."
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
     )
 
 
@@ -3475,6 +3887,16 @@ class v1EnableAuthProxyResult(TurnkeyBaseModel):
     )
 
 
+class v1EnableSmsForCountriesIntent(TurnkeyBaseModel):
+    isoCodes: List[str] = Field(
+        description="ISO 3166-1 alpha-2 country codes to allow for SMS, such as US or CA. Must contain between 1 and 300 codes. This activity only adds countries."
+    )
+
+
+class v1EnableSmsForCountriesResult(TurnkeyBaseModel):
+    pass
+
+
 class v1EthCallParams(TurnkeyBaseModel):
     to: str = Field(description="Recipient address as a hex string with 0x prefix.")
     value: Optional[str] = Field(
@@ -3589,6 +4011,10 @@ class v1EthSendTransactionIntentV2(TurnkeyBaseModel):
     calls: List[v1EthCallParams] = Field(
         description="Ordered list of calls to execute. Must contain between 1 and 50 entries. A single entry with sponsor=false uses EIP-1559; multiple entries use EIP-7702 batch execution via Gas Station."
     )
+    externalSignerPubkey: Optional[str] = Field(
+        default=None,
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
+    )
 
 
 class v1EthSendTransactionRequest(TurnkeyBaseModel):
@@ -3618,6 +4044,25 @@ class v1EthSendTransactionResultV2(TurnkeyBaseModel):
 class v1EthSendTransactionStatus(TurnkeyBaseModel):
     txHash: Optional[str] = Field(
         default=None, description="The Ethereum transaction hash, if available."
+    )
+    fee: Optional[v1EthTransactionFee] = Field(
+        default=None,
+        description="Fee the landed transaction paid, including when it reverted, when available.",
+    )
+
+
+class v1EthTransactionFee(TurnkeyBaseModel):
+    gasUsed: Optional[str] = Field(
+        default=None,
+        description="Gas units consumed by the landed transaction (receipt.gasUsed).",
+    )
+    effectiveGasPrice: Optional[str] = Field(
+        default=None,
+        description="Effective gas price paid per gas unit, in wei (decimal string). On OP Stack chains, gasUsed multiplied by this price excludes the L1 data and operator fees.",
+    )
+    totalCostUsd: Optional[str] = Field(
+        default=None,
+        description="Sponsored cost recorded for this transaction, in USD, at the token price used for billing. Unset for non-sponsored and testnet transactions, and until the cost is recorded.",
     )
 
 
@@ -3691,6 +4136,18 @@ class v1EthUndelegate7702Request(TurnkeyBaseModel):
 class v1EthUndelegate7702Result(TurnkeyBaseModel):
     sendTransactionStatusId: str = Field(
         description="The send_transaction_status ID associated with the undelegation transaction submission"
+    )
+
+
+class v1ExecuteSwapBoundQuote(TurnkeyBaseModel):
+    quoteId: str = Field(
+        description="Quote identifier returned by create_swap_quote. Execution is bound to this quote; the signer is derived from the quote and must not be resupplied."
+    )
+    quotedOutputAmount: str = Field(
+        description="Exact quoted base-unit output amount committed by the quote."
+    )
+    minOutputAmount: str = Field(
+        description="Exact minimum base-unit output committed by the quote."
     )
 
 
@@ -3785,6 +4242,63 @@ class v1ExecuteSwapIntentV3(TurnkeyBaseModel):
     )
 
 
+class v1ExecuteSwapIntentV4(TurnkeyBaseModel):
+    inputToken: str = Field(description="CAIP-19 asset ID for the input asset.")
+    inputAmount: str = Field(description="Exact base-unit amount of the input asset.")
+    outputToken: str = Field(description="CAIP-19 asset ID for the output asset.")
+    sponsor: bool = Field(description="Whether the swap transaction is gas sponsored.")
+    destinationAddress: Optional[str] = Field(
+        default=None,
+        description="Raw public address that receives the output asset. Required for cross-protocol swaps and rejected otherwise. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.",
+    )
+    evmNonce: Optional[str] = Field(
+        default=None,
+        description="Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM swap. Honored for already-delegated (Type-2) batch swaps and single-call swaps; ignored for not-yet-delegated EIP-7702 (Type-4) batches where the outer nonce is derived from the authorization. Prefer gas_station_nonce for batch replay protection and use the nonces endpoint to fetch it. Omit to auto-fetch.",
+    )
+    recentBlockhash: Optional[str] = Field(
+        default=None,
+        description="Exact Solana recent blockhash. Valid only for a Solana swap, including sponsored swaps. Omit to auto-fetch.",
+    )
+    gasStationNonce: Optional[str] = Field(
+        default=None,
+        description="Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid for sponsored EVM swaps and non-sponsored EVM swaps that execute as a multi-call batch (for example ERC-20 approve + swap). This is the replay-protection nonce for gas-station batches; use the nonces endpoint to fetch it. Omit to auto-fetch.",
+    )
+    boundQuote: Optional[v1ExecuteSwapBoundQuote] = Field(
+        default=None,
+        description="Execute a quote returned by create_swap_quote at its exact terms.",
+    )
+    market: Optional[v1ExecuteSwapMarketTerms] = Field(
+        default=None,
+        description="Execute at the provider's price when the activity is approved, within the signed slippage and optional price floor.",
+    )
+
+
+class v1ExecuteSwapMarketTerms(TurnkeyBaseModel):
+    signWith: str = Field(
+        description="Wallet account address that sends the input asset. Private Key identifiers are not supported."
+    )
+    slippageBps: Optional[str] = Field(
+        default=None,
+        description="Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage. The swap executes at the provider's price when the activity is approved, so the slippage and min_output_amount are its only price protection.",
+    )
+    minOutputAmount: Optional[str] = Field(
+        default=None,
+        description="Optional price floor in base units of the output asset. When set, the swap fails unless the provider's minimum output after slippage is at least this amount.",
+    )
+    feeSponsorship: Optional[bool] = Field(
+        default=None,
+        description="When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
+    )
+    fixedRate: Optional[bool] = Field(
+        default=None,
+        description="When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.",
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.",
+    )
+
+
 class v1ExecuteSwapRequest(TurnkeyBaseModel):
     type: str
     timestampMs: str = Field(
@@ -3793,7 +4307,7 @@ class v1ExecuteSwapRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
     )
-    parameters: v1ExecuteSwapIntentV3
+    parameters: v1ExecuteSwapIntentV4
     generateAppProofs: Optional[bool] = Field(default=None)
 
 
@@ -3806,6 +4320,26 @@ class v1ExecuteSwapResult(TurnkeyBaseModel):
     )
     quoteId: Optional[str] = Field(
         default=None, description="Quote identifier used for execution, if any."
+    )
+    outputAmount: Optional[str] = Field(
+        default=None,
+        description="Quoted base-unit amount of the output asset. Set by execute_swap V4.",
+    )
+    minOutputAmount: Optional[str] = Field(
+        default=None,
+        description="Minimum base-unit amount of the output asset after slippage. Set by execute_swap V4.",
+    )
+    feeSponsorship: Optional[bool] = Field(
+        default=None,
+        description="Whether Turnkey paid the execution costs for this swap. Set by execute_swap V4.",
+    )
+    fixedRate: Optional[bool] = Field(
+        default=None,
+        description="Whether this swap used a 1:1 fixed rate. Set by execute_swap V4.",
+    )
+    estimatedCharges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Estimated charges this swap adds to your invoice, one field per swap line item, from the executed quote. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status. Set by execute_swap V4.",
     )
 
 
@@ -3838,7 +4372,7 @@ class v1ExportPrivateKeyResult(TurnkeyBaseModel):
 class v1ExportSecretParams(TurnkeyBaseModel):
     secretId: str = Field(description="Unique identifier for the secret to export.")
     targetPublicKey: str = Field(
-        description="Client-side public key generated by the user, to which the exported secret will be encrypted."
+        description="Client-side public key generated by the user, to which the exported secret will be encrypted. This must be a fresh ephemeral key used for exactly one exported secret: do not reuse it across secrets in the same batch or across requests. Turnkey does not enforce this, so clients are responsible for generating a unique target key per secret."
     )
     encryptionSuite: v1TransportEncryptionSuite = Field(
         description="Transport encryption suite used for the exported secret."
@@ -3927,6 +4461,19 @@ class v1ExportWalletResult(TurnkeyBaseModel):
     )
 
 
+class v1ExternalSignerEncryptedPrivateKey(TurnkeyBaseModel):
+    privateKeyId: str = Field(description="Unique identifier for the Private Key.")
+    wrappingKeyId: str = Field(
+        description="Identifier of the external signer's key that wraps the private key."
+    )
+    wrappedPrivateKey: str = Field(
+        description="The private key, encrypted under the wrapping key, as the external signer encoded it."
+    )
+    signedKeyRecord: v1Signature = Field(
+        description="The key record signed by the external signer, which holds the wrapping key ID and the wrapped private key. Verify it with the signer's public key before trusting the plain fields."
+    )
+
+
 class v1Feature(TurnkeyBaseModel):
     name: Optional[v1FeatureName] = Field(default=None)
     value: Optional[str] = Field(default=None)
@@ -3950,6 +4497,39 @@ class v1FeatureName(str, Enum):
     FEATURE_NAME_SWAP_FIXED_RATE = "FEATURE_NAME_SWAP_FIXED_RATE"
 
 
+class v1FiatOffRampQuote(TurnkeyBaseModel):
+    quoteId: str = Field(description="Identifier for this saved quote.")
+    provider: v1FiatRampProvider = Field(
+        description="Provider that produced this quote."
+    )
+    serviceProvider: Optional[str] = Field(
+        default=None,
+        description="Underlying provider when provider aggregates several.",
+    )
+    fiatAmount: v1FiatRampAmount = Field(
+        description='Fiat the user receives, in atomic units of fiat_currency_code. For USD, 100 dollars is "10000".'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency of fiat_amount and total_fee."
+    )
+    cryptoAmount: v1FiatRampAmount = Field(
+        description="Cryptocurrency the user would sell, in atomic units. Not locked in the session."
+    )
+    caip19: str = Field(
+        description="CAIP-19 asset of crypto_amount. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp."
+    )
+    paymentMethod: v1FiatRampPaymentMethod = Field(
+        description="Payout method this quote was priced for."
+    )
+    totalFee: v1FiatRampAmount = Field(
+        description="Total fee in atomic units of fiat_currency_code."
+    )
+    expiresAt: Optional[str] = Field(
+        default=None,
+        description="Quote expiration as a millisecond epoch string. Empty when the provider does not send one.",
+    )
+
+
 class v1FiatOnRampBlockchainNetwork(str, Enum):
     FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_ETHEREUM = (
         "FIAT_ON_RAMP_BLOCKCHAIN_NETWORK_ETHEREUM"
@@ -3959,26 +4539,16 @@ class v1FiatOnRampBlockchainNetwork(str, Enum):
 
 
 class v1FiatOnRampCredential(TurnkeyBaseModel):
-    fiatOnrampCredentialId: str = Field(
-        description="Unique identifier for a given Fiat On-Ramp Credential."
+    credentialId: str = Field(
+        description="Unique identifier for a given fiat ramp credential."
     )
     organizationId: str = Field(description="Unique identifier for an Organization.")
-    onrampProvider: v1FiatOnRampProvider = Field(
-        description="The fiat on-ramp provider."
+    provider: v1FiatRampProvider = Field(description="The fiat ramp provider.")
+    apiKey: str = Field(
+        description="Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID."
     )
-    projectId: Optional[str] = Field(
-        default=None,
-        description="Project ID for the on-ramp provider. Some providers, like Coinbase, require this additional identifier.",
-    )
-    publishableApiKey: str = Field(
-        description="Publishable API key for the on-ramp provider."
-    )
-    encryptedSecretApiKey: str = Field(
-        description="Secret API key for the on-ramp provider encrypted to our on-ramp encryption public key."
-    )
-    encryptedPrivateApiKey: Optional[str] = Field(
-        default=None,
-        description="Private API key for the on-ramp provider encrypted to our on-ramp encryption public key. Some providers, like Coinbase, require this additional key.",
+    encryptedSecret: str = Field(
+        description="Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key."
     )
     sandboxMode: Optional[bool] = Field(
         default=None, description="If the on-ramp credential is a sandbox credential."
@@ -4066,6 +4636,110 @@ class v1FiatOnRampPaymentMethod(str, Enum):
 class v1FiatOnRampProvider(str, Enum):
     FIAT_ON_RAMP_PROVIDER_COINBASE = "FIAT_ON_RAMP_PROVIDER_COINBASE"
     FIAT_ON_RAMP_PROVIDER_MOONPAY = "FIAT_ON_RAMP_PROVIDER_MOONPAY"
+
+
+class v1FiatOnRampQuote(TurnkeyBaseModel):
+    quoteId: str = Field(
+        description="Identifier for this saved quote. Pass this to the create on ramp session activity."
+    )
+    provider: v1FiatRampProvider = Field(
+        description="Provider that produced this quote."
+    )
+    serviceProvider: Optional[str] = Field(
+        default=None,
+        description="Underlying provider when provider aggregates several.",
+    )
+    fiatAmount: v1FiatRampAmount = Field(
+        description='Fiat the user pays, in atomic units of fiat_currency_code. For USD, 100 dollars is "10000".'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency of fiat_amount and total_fee."
+    )
+    cryptoAmount: v1FiatRampAmount = Field(
+        description="Cryptocurrency the user would receive, in atomic units. Not locked in the session."
+    )
+    caip19: str = Field(description="CAIP-19 asset of crypto_amount.")
+    paymentMethod: v1FiatRampPaymentMethod = Field(
+        description="Payment method this quote was priced for. Bank transfers are not included."
+    )
+    totalFee: v1FiatRampAmount = Field(
+        description="Total fee in atomic units of fiat_currency_code."
+    )
+    expiresAt: Optional[str] = Field(
+        default=None,
+        description="Quote expiration as a millisecond epoch string. Empty when the provider does not send one.",
+    )
+
+
+class v1FiatRampAmount(TurnkeyBaseModel):
+    amount: str = Field(
+        description="Amount in atomic units. Use this to compare quotes. Do not use display."
+    )
+    decimals: int = Field(
+        description="Decimal places for this amount. Asset decimals for cryptocurrency, atomic-unit decimals for fiat (2 for USD)."
+    )
+    display: str = Field(
+        description="Decimal representation in standard currency units."
+    )
+
+
+class v1FiatRampCurrency(str, Enum):
+    FIAT_RAMP_CURRENCY_AUD = "FIAT_RAMP_CURRENCY_AUD"
+    FIAT_RAMP_CURRENCY_BGN = "FIAT_RAMP_CURRENCY_BGN"
+    FIAT_RAMP_CURRENCY_BRL = "FIAT_RAMP_CURRENCY_BRL"
+    FIAT_RAMP_CURRENCY_CAD = "FIAT_RAMP_CURRENCY_CAD"
+    FIAT_RAMP_CURRENCY_CHF = "FIAT_RAMP_CURRENCY_CHF"
+    FIAT_RAMP_CURRENCY_COP = "FIAT_RAMP_CURRENCY_COP"
+    FIAT_RAMP_CURRENCY_CZK = "FIAT_RAMP_CURRENCY_CZK"
+    FIAT_RAMP_CURRENCY_DKK = "FIAT_RAMP_CURRENCY_DKK"
+    FIAT_RAMP_CURRENCY_DOP = "FIAT_RAMP_CURRENCY_DOP"
+    FIAT_RAMP_CURRENCY_EGP = "FIAT_RAMP_CURRENCY_EGP"
+    FIAT_RAMP_CURRENCY_EUR = "FIAT_RAMP_CURRENCY_EUR"
+    FIAT_RAMP_CURRENCY_GBP = "FIAT_RAMP_CURRENCY_GBP"
+    FIAT_RAMP_CURRENCY_HKD = "FIAT_RAMP_CURRENCY_HKD"
+    FIAT_RAMP_CURRENCY_IDR = "FIAT_RAMP_CURRENCY_IDR"
+    FIAT_RAMP_CURRENCY_ILS = "FIAT_RAMP_CURRENCY_ILS"
+    FIAT_RAMP_CURRENCY_JOD = "FIAT_RAMP_CURRENCY_JOD"
+    FIAT_RAMP_CURRENCY_KES = "FIAT_RAMP_CURRENCY_KES"
+    FIAT_RAMP_CURRENCY_KWD = "FIAT_RAMP_CURRENCY_KWD"
+    FIAT_RAMP_CURRENCY_LKR = "FIAT_RAMP_CURRENCY_LKR"
+    FIAT_RAMP_CURRENCY_MXN = "FIAT_RAMP_CURRENCY_MXN"
+    FIAT_RAMP_CURRENCY_NGN = "FIAT_RAMP_CURRENCY_NGN"
+    FIAT_RAMP_CURRENCY_NOK = "FIAT_RAMP_CURRENCY_NOK"
+    FIAT_RAMP_CURRENCY_NZD = "FIAT_RAMP_CURRENCY_NZD"
+    FIAT_RAMP_CURRENCY_OMR = "FIAT_RAMP_CURRENCY_OMR"
+    FIAT_RAMP_CURRENCY_PEN = "FIAT_RAMP_CURRENCY_PEN"
+    FIAT_RAMP_CURRENCY_PLN = "FIAT_RAMP_CURRENCY_PLN"
+    FIAT_RAMP_CURRENCY_RON = "FIAT_RAMP_CURRENCY_RON"
+    FIAT_RAMP_CURRENCY_SEK = "FIAT_RAMP_CURRENCY_SEK"
+    FIAT_RAMP_CURRENCY_THB = "FIAT_RAMP_CURRENCY_THB"
+    FIAT_RAMP_CURRENCY_TRY = "FIAT_RAMP_CURRENCY_TRY"
+    FIAT_RAMP_CURRENCY_TWD = "FIAT_RAMP_CURRENCY_TWD"
+    FIAT_RAMP_CURRENCY_USD = "FIAT_RAMP_CURRENCY_USD"
+    FIAT_RAMP_CURRENCY_VND = "FIAT_RAMP_CURRENCY_VND"
+    FIAT_RAMP_CURRENCY_ZAR = "FIAT_RAMP_CURRENCY_ZAR"
+
+
+class v1FiatRampPaymentMethod(str, Enum):
+    FIAT_RAMP_PAYMENT_METHOD_CREDIT_DEBIT_CARD = (
+        "FIAT_RAMP_PAYMENT_METHOD_CREDIT_DEBIT_CARD"
+    )
+    FIAT_RAMP_PAYMENT_METHOD_APPLE_PAY = "FIAT_RAMP_PAYMENT_METHOD_APPLE_PAY"
+    FIAT_RAMP_PAYMENT_METHOD_GOOGLE_PAY = "FIAT_RAMP_PAYMENT_METHOD_GOOGLE_PAY"
+    FIAT_RAMP_PAYMENT_METHOD_PAYPAL = "FIAT_RAMP_PAYMENT_METHOD_PAYPAL"
+    FIAT_RAMP_PAYMENT_METHOD_MOONPAY_BALANCE = (
+        "FIAT_RAMP_PAYMENT_METHOD_MOONPAY_BALANCE"
+    )
+    FIAT_RAMP_PAYMENT_METHOD_FIAT_WALLET = "FIAT_RAMP_PAYMENT_METHOD_FIAT_WALLET"
+    FIAT_RAMP_PAYMENT_METHOD_ACH_BANK_ACCOUNT = (
+        "FIAT_RAMP_PAYMENT_METHOD_ACH_BANK_ACCOUNT"
+    )
+
+
+class v1FiatRampProvider(str, Enum):
+    FIAT_RAMP_PROVIDER_COINBASE = "FIAT_RAMP_PROVIDER_COINBASE"
+    FIAT_RAMP_PROVIDER_MOONPAY = "FIAT_RAMP_PROVIDER_MOONPAY"
+    FIAT_RAMP_PROVIDER_MELD = "FIAT_RAMP_PROVIDER_MELD"
 
 
 class v1GetActivePoliciesRequest(TurnkeyBaseModel):
@@ -4293,6 +4967,70 @@ class v1GetEarnWithdrawStatusResponse(TurnkeyBaseModel):
     )
 
 
+class v1GetFiatOffRampQuotesRequest(TurnkeyBaseModel):
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    cryptoAmount: str = Field(
+        description='Crypto amount the user wants to sell, in major units of the caip19 asset. For example, "0.05" for 0.05 ETH. The wallet address is not part of this query.'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency the user receives, for example USD."
+    )
+    caip19: str = Field(
+        description="CAIP-19 asset to sell. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp."
+    )
+    countryCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-1 alpha-2 country code of the selling user, for example US. When omitted, the country is taken from the location of the request.",
+    )
+    countrySubdivisionCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.",
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None,
+        description="Quote sandbox credentials when true. Defaults to false.",
+    )
+
+
+class v1GetFiatOffRampQuotesResponse(TurnkeyBaseModel):
+    quotes: List[v1FiatOffRampQuote] = Field(
+        description="One quote per provider and payment method that can serve this route. Empty when none can."
+    )
+
+
+class v1GetFiatOnRampQuotesRequest(TurnkeyBaseModel):
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    fiatAmount: str = Field(
+        description='Fiat amount the user wants to spend, in major units of fiat_currency_code. For example, "100" for 100 USD.'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency for fiat_amount, for example USD."
+    )
+    caip19: str = Field(description="CAIP-19 asset to buy.")
+    countryCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-1 alpha-2 country code of the purchasing user, for example US. When omitted, the country is taken from the location of the request.",
+    )
+    countrySubdivisionCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.",
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None,
+        description="Quote sandbox credentials when true. Defaults to false.",
+    )
+
+
+class v1GetFiatOnRampQuotesResponse(TurnkeyBaseModel):
+    quotes: List[v1FiatOnRampQuote] = Field(
+        description="One quote per provider and payment method that can serve this route. Empty when none can."
+    )
+
+
 class v1GetGasUsageRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
@@ -4311,13 +5049,77 @@ class v1GetGasUsageResponse(TurnkeyBaseModel):
     )
 
 
+class v1GetIndicativeSwapQuoteRequest(TurnkeyBaseModel):
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    signWith: str = Field(
+        description="Wallet account address that would send the input asset. It must belong to the organization."
+    )
+    inputToken: str = Field(description="CAIP-19 asset ID for the input asset.")
+    outputToken: str = Field(description="CAIP-19 asset ID for the output asset.")
+    inputAmount: str = Field(description="Exact base-unit amount of the input asset.")
+    slippageBps: Optional[str] = Field(
+        default=None,
+        description="Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage.",
+    )
+    destinationAddress: Optional[str] = Field(
+        default=None,
+        description="Raw public address that would receive the output asset. Required for cross-protocol swaps and rejected otherwise.",
+    )
+    feeSponsorship: Optional[bool] = Field(
+        default=None,
+        description="Preview the price with Turnkey paying the provider fees. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
+    )
+    fixedRate: Optional[bool] = Field(
+        default=None,
+        description="Preview a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.",
+    )
+
+
+class v1GetIndicativeSwapQuoteResponse(TurnkeyBaseModel):
+    provider: str = Field(description="Swap provider that produced this quote.")
+    outputAmount: str = Field(
+        description="Estimated base-unit amount of the output asset."
+    )
+    minOutputAmount: str = Field(
+        description="Minimum base-unit amount of the output asset after slippage."
+    )
+    slippageBps: Optional[str] = Field(
+        default=None,
+        description="Slippage tolerance in basis points the provider applied.",
+    )
+    clientFeeBps: str = Field(
+        description='Client app fee in basis points included in this quote. "0" when no client fee applies.'
+    )
+    estimatedTimeSeconds: Optional[str] = Field(
+        default=None,
+        description="Provider's estimated time to complete the swap, in seconds.",
+    )
+    feeSponsorship: bool = Field(
+        description="Whether this quote has Turnkey paying the execution costs."
+    )
+    fixedRate: bool = Field(description="Whether this quote uses a 1:1 fixed rate.")
+    estimatedFixedRateAdjustmentUsd: Optional[str] = Field(
+        default=None,
+        description="Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated fixed-rate adjustment in USD from the customer's side: positive is a cost, negative an earning. Present only for fixed-rate quotes the provider priced.",
+    )
+    estimatedCharges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Estimated charges this swap would add to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true.",
+    )
+
+
 class v1GetIpAllowlistRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
     )
+    allowlistType: v1IpAllowlistType = Field(
+        description="An organization policy applies to that organization only. An API key policy applies to the organization family."
+    )
     publicKey: Optional[str] = Field(
         default=None,
-        description="If provided, return only the allowlist for this specific API key.",
+        description="Required for an API key policy. Absent for an organization policy.",
     )
 
 
@@ -4609,7 +5411,7 @@ class v1GetSubOrgIdsRequest(TurnkeyBaseModel):
     )
     filterType: Optional[str] = Field(
         default=None,
-        description="Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'WALLET_ACCOUNT_ADDRESS' or 'PUBLIC_KEY'",
+        description="Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'WALLET_ACCOUNT_ADDRESS', 'WALLET_AUTH_TOKEN', or 'PUBLIC_KEY'",
     )
     filterValue: Optional[str] = Field(
         default=None,
@@ -4680,6 +5482,10 @@ class v1GetSwapStatusResponse(TurnkeyBaseModel):
     )
     destinationAddress: Optional[str] = Field(
         default=None, description="Address that receives the output asset."
+    )
+    charges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Final charges this swap added to your invoice, one field per swap line item. Present once a fee-sponsored or fixed-rate swap's costs are settled; a swap that failed or was refunded settles at zero.",
     )
 
 
@@ -4782,6 +5588,26 @@ class v1GetTvcDeploymentResponse(TurnkeyBaseModel):
     )
 
 
+class v1GetTvcManifestGenerationInfoRequest(TurnkeyBaseModel):
+    organizationId: str
+    appId: str
+    qosVersion: Optional[str] = Field(
+        default=None,
+        description="QOS version of the deployment. Defaults to the latest recommended TVC QOS version.",
+    )
+
+
+class v1GetTvcManifestGenerationInfoResponse(TurnkeyBaseModel):
+    nonce: int
+    namespace: str
+    pcr0: str
+    pcr1: str
+    pcr2: str
+    pcr3: str
+    qosVersion: str
+    defaultDnsResolvers: Optional[List[str]] = Field(default=None)
+
+
 class v1GetTvcOperatorsRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
@@ -4844,7 +5670,7 @@ class v1GetVerifiedSubOrgIdsRequest(TurnkeyBaseModel):
     )
     filterType: Optional[str] = Field(
         default=None,
-        description="Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', or 'PUBLIC_KEY'",
+        description="Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'.",
     )
     filterValue: Optional[str] = Field(
         default=None,
@@ -4919,6 +5745,19 @@ class v1GetWalletAddressBalancesResponse(TurnkeyBaseModel):
     )
 
 
+class v1GetWalletAuthenticatorsRequest(TurnkeyBaseModel):
+    organizationId: str = Field(
+        description="Unique identifier for a given organization."
+    )
+    userId: str = Field(description="Unique identifier for a given user.")
+
+
+class v1GetWalletAuthenticatorsResponse(TurnkeyBaseModel):
+    walletAuthenticators: List[v1WalletAuthenticator] = Field(
+        description="A list of wallet authenticators."
+    )
+
+
 class v1GetWalletRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
@@ -4964,6 +5803,35 @@ class v1HashFunction(str, Enum):
     HASH_FUNCTION_SHA256 = "HASH_FUNCTION_SHA256"
     HASH_FUNCTION_KECCAK256 = "HASH_FUNCTION_KECCAK256"
     HASH_FUNCTION_NOT_APPLICABLE = "HASH_FUNCTION_NOT_APPLICABLE"
+
+
+class v1HttpAuthzV1Inputs(TurnkeyBaseModel):
+    method: str = Field(
+        description="HTTP method of the bound request. One of `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, or `DELETE`."
+    )
+    path: str = Field(description="Path of the bound request, starting with `/`.")
+    query: Optional[str] = Field(
+        default=None,
+        description="Query of the bound request without the leading `?`, or empty for no query.",
+    )
+    headerNames: Optional[List[str]] = Field(
+        default=None,
+        description="Lowercase names of the bound request headers, in order. At most 32 unique names of at most 64 characters each. Cannot include `authorization` or hop-by-hop headers (`proxy-authorization`, `connection`, `keep-alive`, `proxy-connection`, `te`, `transfer-encoding`, `upgrade`).",
+    )
+    headerDigest: Optional[List[str]] = Field(
+        default=None,
+        description="SHA-256 digest of each bound header value, as `sha-256=:<base64>:`. One entry per entry in `header_names`.",
+    )
+    bodyDigest: str = Field(
+        description="SHA-256 digest of the bound request body, as `sha-256=:<base64>:`. For a request with no body, the digest of empty content."
+    )
+    subject: str = Field(
+        description="ID of a user in the organization, as a lowercase UUID. Becomes the `sub` claim."
+    )
+    timeToLiveSeconds: str = Field(
+        description="Lifetime of the JWT in seconds, from 1 to 300. `exp` is `issued_at + time_to_live_seconds`."
+    )
+    issuedAt: str = Field(description="Unix time in seconds. Becomes the `iat` claim.")
 
 
 class v1ImportPrivateKeyIntent(TurnkeyBaseModel):
@@ -5203,6 +6071,33 @@ class v1InitImportWalletRequest(TurnkeyBaseModel):
 class v1InitImportWalletResult(TurnkeyBaseModel):
     importBundle: str = Field(
         description="Import bundle containing a public key and signature to use for importing client data."
+    )
+
+
+class v1InitOauth2AuthenticateIntent(TurnkeyBaseModel):
+    oauth2CredentialId: str = Field(
+        description="The OAuth 2.0 credential whose authentication inputs will be encrypted to the target."
+    )
+    encryptionSuite: v1TransportEncryptionSuite = Field(
+        description="The transport encryption suite for the OAuth 2.0 authentication target."
+    )
+
+
+class v1InitOauth2AuthenticateRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1InitOauth2AuthenticateIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1InitOauth2AuthenticateResult(TurnkeyBaseModel):
+    enclaveTargetMessage: str = Field(
+        description="The TLS Fetcher-signed encryption target for OAuth 2.0 authentication inputs."
     )
 
 
@@ -5851,10 +6746,8 @@ class v1Intent(TurnkeyBaseModel):
     createSwapQuoteIntent: Optional[v1CreateSwapQuoteIntent] = Field(default=None)
     importSecretsIntent: Optional[v1ImportSecretsIntent] = Field(default=None)
     exportSecretsIntent: Optional[v1ExportSecretsIntent] = Field(default=None)
-    createVelocityControlIntent: Optional[v1CreateVelocityControlIntent] = Field(
-        default=None
-    )
-    deleteVelocityControlsIntent: Optional[v1DeleteVelocityControlsIntent] = Field(
+    createUsageControlIntent: Optional[v1CreateUsageControlIntent] = Field(default=None)
+    deleteUsageControlsIntent: Optional[v1DeleteUsageControlsIntent] = Field(
         default=None
     )
     updatePaymentMethodIntent: Optional[billingUpdatePaymentMethodIntent] = Field(
@@ -5865,6 +6758,12 @@ class v1Intent(TurnkeyBaseModel):
     deleteSecretsIntent: Optional[v1DeleteSecretsIntent] = Field(default=None)
     earnClaimRewardsIntent: Optional[v1EarnClaimRewardsIntent] = Field(default=None)
     createSwapQuoteIntentV3: Optional[v1CreateSwapQuoteIntentV3] = Field(default=None)
+    createSubOrganizationIntentV9: Optional[v1CreateSubOrganizationIntentV9] = Field(
+        default=None
+    )
+    verifyWalletAuthenticatorIntent: Optional[v1VerifyWalletAuthenticatorIntent] = (
+        Field(default=None)
+    )
     upsertSwapFeeSponsorshipLimitConfigIntent: Optional[
         v1UpsertSwapFeeSponsorshipLimitConfigIntent
     ] = Field(default=None)
@@ -5872,6 +6771,59 @@ class v1Intent(TurnkeyBaseModel):
         v1UpsertSwapFixedRateLimitConfigIntent
     ] = Field(default=None)
     createFiatOnRampSessionIntent: Optional[v1CreateFiatOnRampSessionIntent] = Field(
+        default=None
+    )
+    createFiatOffRampSessionIntent: Optional[v1CreateFiatOffRampSessionIntent] = Field(
+        default=None
+    )
+    executeSwapIntentV4: Optional[v1ExecuteSwapIntentV4] = Field(default=None)
+    createWalletAuthenticatorsIntent: Optional[v1CreateWalletAuthenticatorsIntent] = (
+        Field(default=None)
+    )
+    deleteWalletAuthenticatorsIntent: Optional[v1DeleteWalletAuthenticatorsIntent] = (
+        Field(default=None)
+    )
+    enableSmsForCountriesIntent: Optional[v1EnableSmsForCountriesIntent] = Field(
+        default=None
+    )
+    disableSmsForCountriesIntent: Optional[v1DisableSmsForCountriesIntent] = Field(
+        default=None
+    )
+    createFiatRampCredentialIntent: Optional[v1CreateFiatRampCredentialIntent] = Field(
+        default=None
+    )
+    updateFiatRampCredentialIntent: Optional[v1UpdateFiatRampCredentialIntent] = Field(
+        default=None
+    )
+    createExternalSignerIntentV1: Optional[v1CreateExternalSignerIntentV1] = Field(
+        default=None
+    )
+    deleteExternalSignerIntentV1: Optional[v1DeleteExternalSignerIntentV1] = Field(
+        default=None
+    )
+    mintJwtIntent: Optional[v1MintJwtIntent] = Field(default=None)
+    addNotificationDomainsIntent: Optional[v1AddNotificationDomainsIntent] = Field(
+        default=None
+    )
+    deleteNotificationDomainsIntent: Optional[v1DeleteNotificationDomainsIntent] = (
+        Field(default=None)
+    )
+    initOauth2AuthenticateIntent: Optional[v1InitOauth2AuthenticateIntent] = Field(
+        default=None
+    )
+    oauth2AuthenticateIntentV2: Optional[v1Oauth2AuthenticateIntentV2] = Field(
+        default=None
+    )
+    createIpAllowlistsIntent: Optional[v1CreateIpAllowlistsIntent] = Field(default=None)
+    updateIpAllowlistRulesIntent: Optional[v1UpdateIpAllowlistRulesIntent] = Field(
+        default=None
+    )
+    setIpAllowlistEnforcementIntent: Optional[v1SetIpAllowlistEnforcementIntent] = (
+        Field(default=None)
+    )
+    deleteIpAllowlistsIntent: Optional[v1DeleteIpAllowlistsIntent] = Field(default=None)
+    verifyOtpIntentV3: Optional[v1VerifyOtpIntentV3] = Field(default=None)
+    tronSendTransactionIntent: Optional[v1TronSendTransactionIntent] = Field(
         default=None
     )
 
@@ -5895,23 +6847,24 @@ class v1InvitationParams(TurnkeyBaseModel):
 
 
 class v1IpAllowlist(TurnkeyBaseModel):
+    id: str = Field(description="Policy identifier.")
     organizationId: str = Field(
-        description="Unique identifier for the organization this allowlist belongs to."
+        description="Unique identifier for a given Organization."
     )
-    rules: List[v1IpAllowlistRule] = Field(
-        description="List of IP allowlist rules with their metadata."
+    allowlistType: v1IpAllowlistType = Field(
+        description="An organization policy applies to that organization only. An API key policy applies to the organization family."
     )
     publicKey: Optional[str] = Field(
         default=None,
-        description="Public key of the API key this allowlist applies to. Null means the allowlist applies to the entire organization.",
+        description="Set for an API key policy. Absent for an organization policy.",
     )
-    enabled: Optional[bool] = Field(
-        default=None,
-        description="Whether the IP allowlist is enabled. Only present for organization-level allowlists. Null for API key-level allowlists (presence of the allowlist implies enablement).",
+    enforced: bool = Field(description="Whether the policy is enforced.")
+    rules: List[v1IpAllowlistRule] = Field(description="CIDRs for this policy.")
+    createdAt: str = Field(
+        description="Creation timestamp as a millisecond epoch string."
     )
-    onEvaluationError: Optional[str] = Field(
-        default=None,
-        description="Behavior when an error occurs during IP allowlist evaluation. Valid values: ALLOW, DENY. Defaults to DENY.",
+    updatedAt: str = Field(
+        description="Update timestamp as a millisecond epoch string."
     )
 
 
@@ -5925,14 +6878,40 @@ class v1IpAllowlistIntentRule(TurnkeyBaseModel):
     )
 
 
+class v1IpAllowlistParams(TurnkeyBaseModel):
+    allowlistType: str = Field(
+        description="An organization policy applies to that organization only. An API key policy applies to the organization family."
+    )
+    publicKey: Optional[str] = Field(
+        default=None,
+        description="Set for an API key policy. Absent for an organization policy.",
+    )
+    enforced: bool = Field(description="Whether the policy is enforced.")
+    rules: List[v1IpAllowlistIntentRule] = Field(description="CIDRs for this policy.")
+
+
 class v1IpAllowlistRule(TurnkeyBaseModel):
-    cidr: str = Field(description="CIDR block (e.g., '192.168.1.0/24').")
-    label: Optional[str] = Field(
-        default=None, description="Optional human-readable label for this rule."
+    cidr: str = Field(description="CIDR block.")
+    label: str = Field(description="Human-readable label for this CIDR.")
+    createdAt: str = Field(
+        description="Creation timestamp as a millisecond epoch string."
     )
-    createdAt: Optional[str] = Field(
-        default=None, description="Creation timestamp as millisecond epoch string."
-    )
+
+
+class v1IpAllowlistType(str, Enum):
+    IP_ALLOWLIST_TYPE_ORGANIZATION = "IP_ALLOWLIST_TYPE_ORGANIZATION"
+    IP_ALLOWLIST_TYPE_API_KEY = "IP_ALLOWLIST_TYPE_API_KEY"
+
+
+class v1JsonWebKey(TurnkeyBaseModel):
+    kty: str = Field(description="Key type. EC.")
+    crv: str = Field(description="Curve. P-256.")
+    x: str = Field(description="Base64url-encoded X coordinate.")
+    y: str = Field(description="Base64url-encoded Y coordinate.")
+
+
+class v1JwtProfile(str, Enum):
+    JWT_PROFILE_HTTP_AUTHZ_V1 = "JWT_PROFILE_HTTP_AUTHZ_V1"
 
 
 class v1KeyValue(TurnkeyBaseModel):
@@ -6078,6 +7057,19 @@ class v1ListFiatOnRampCredentialsResponse(TurnkeyBaseModel):
     fiatOnRampCredentials: List[v1FiatOnRampCredential]
 
 
+class v1ListIpAllowlistsRequest(TurnkeyBaseModel):
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    allowlistType: Optional[v1IpAllowlistType] = Field(
+        default=None, description="Omitted, the list returns both."
+    )
+
+
+class v1ListIpAllowlistsResponse(TurnkeyBaseModel):
+    allowlists: List[v1IpAllowlist]
+
+
 class v1ListOauth2CredentialsRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
@@ -6219,6 +7211,36 @@ class v1MfaStatus(TurnkeyBaseModel):
     )
 
 
+class v1MintJwtIntent(TurnkeyBaseModel):
+    profile: v1JwtProfile = Field(
+        description="Profile that defines which claims the JWT binds. Must match the set `profile_inputs` case."
+    )
+    audience: str = Field(
+        description="Origin of the receiving service, as `https://<lowercase host>[:port]` with no default port, path, query, or fragment. At most 256 characters. Becomes the `aud` claim."
+    )
+    httpAuthzV1: Optional[v1HttpAuthzV1Inputs] = Field(
+        default=None, description="Inputs for the `turnkey.io/http-authz/v1` profile."
+    )
+
+
+class v1MintJwtRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1MintJwtIntent
+
+
+class v1MintJwtResult(TurnkeyBaseModel):
+    jwt: str = Field(description="Signed JWT in JWS compact serialization.")
+    signingKeyJwk: str = Field(
+        description="Public JWK of the key that signed the JWT. Verifiers should pin this key or fetch it from the issuer's JWKS, not trust it from this response."
+    )
+
+
 class v1MnemonicLanguage(str, Enum):
     MNEMONIC_LANGUAGE_ENGLISH = "MNEMONIC_LANGUAGE_ENGLISH"
     MNEMONIC_LANGUAGE_SIMPLIFIED_CHINESE = "MNEMONIC_LANGUAGE_SIMPLIFIED_CHINESE"
@@ -6234,6 +7256,7 @@ class v1MnemonicLanguage(str, Enum):
 class v1NOOPCodegenAnchorResponse(TurnkeyBaseModel):
     stamp: v1WebAuthnStamp
     tokenUsage: Optional[v1TokenUsage] = Field(default=None)
+    verificationClaims: Optional[v1VerificationClaims] = Field(default=None)
 
 
 class v1NativeRevertError(TurnkeyBaseModel):
@@ -6271,6 +7294,18 @@ class v1Oauth2AuthenticateIntent(TurnkeyBaseModel):
     )
 
 
+class v1Oauth2AuthenticateIntentV2(TurnkeyBaseModel):
+    oauth2CredentialId: str = Field(
+        description="The OAuth 2.0 credential selected by the client and repeated inside the encrypted payload."
+    )
+    encryptedMessage: str = Field(
+        description="Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key."
+    )
+    targetPublicKey: str = Field(
+        description="Targeted transport encryption public key, from the enclave target message returned by InitOauth2Authenticate."
+    )
+
+
 class v1Oauth2AuthenticateRequest(TurnkeyBaseModel):
     type: str
     timestampMs: str = Field(
@@ -6279,7 +7314,7 @@ class v1Oauth2AuthenticateRequest(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier for a given Organization."
     )
-    parameters: v1Oauth2AuthenticateIntent
+    parameters: v1Oauth2AuthenticateIntentV2
     generateAppProofs: Optional[bool] = Field(default=None)
 
 
@@ -7137,10 +8172,8 @@ class v1Result(TurnkeyBaseModel):
     createSwapQuoteResult: Optional[v1CreateSwapQuoteResult] = Field(default=None)
     importSecretsResult: Optional[v1ImportSecretsResult] = Field(default=None)
     exportSecretsResult: Optional[v1ExportSecretsResult] = Field(default=None)
-    createVelocityControlResult: Optional[v1CreateVelocityControlResult] = Field(
-        default=None
-    )
-    deleteVelocityControlsResult: Optional[v1DeleteVelocityControlsResult] = Field(
+    createUsageControlResult: Optional[v1CreateUsageControlResult] = Field(default=None)
+    deleteUsageControlsResult: Optional[v1DeleteUsageControlsResult] = Field(
         default=None
     )
     updatePaymentMethodResult: Optional[billingUpdatePaymentMethodResult] = Field(
@@ -7149,6 +8182,12 @@ class v1Result(TurnkeyBaseModel):
     deleteSecretsResult: Optional[v1DeleteSecretsResult] = Field(default=None)
     earnClaimRewardsResult: Optional[v1EarnClaimRewardsResult] = Field(default=None)
     createSwapQuoteResultV2: Optional[v1CreateSwapQuoteResultV2] = Field(default=None)
+    createSubOrganizationResultV9: Optional[v1CreateSubOrganizationResultV9] = Field(
+        default=None
+    )
+    verifyWalletAuthenticatorResult: Optional[v1VerifyWalletAuthenticatorResult] = (
+        Field(default=None)
+    )
     upsertSwapFeeSponsorshipLimitConfigResult: Optional[
         v1UpsertSwapFeeSponsorshipLimitConfigResult
     ] = Field(default=None)
@@ -7156,6 +8195,54 @@ class v1Result(TurnkeyBaseModel):
         v1UpsertSwapFixedRateLimitConfigResult
     ] = Field(default=None)
     createFiatOnRampSessionResult: Optional[v1CreateFiatOnRampSessionResult] = Field(
+        default=None
+    )
+    createFiatOffRampSessionResult: Optional[v1CreateFiatOffRampSessionResult] = Field(
+        default=None
+    )
+    createWalletAuthenticatorsResult: Optional[v1CreateWalletAuthenticatorsResult] = (
+        Field(default=None)
+    )
+    deleteWalletAuthenticatorsResult: Optional[v1DeleteWalletAuthenticatorsResult] = (
+        Field(default=None)
+    )
+    enableSmsForCountriesResult: Optional[v1EnableSmsForCountriesResult] = Field(
+        default=None
+    )
+    disableSmsForCountriesResult: Optional[v1DisableSmsForCountriesResult] = Field(
+        default=None
+    )
+    createFiatRampCredentialResult: Optional[v1CreateFiatRampCredentialResult] = Field(
+        default=None
+    )
+    updateFiatRampCredentialResult: Optional[v1UpdateFiatRampCredentialResult] = Field(
+        default=None
+    )
+    createExternalSignerResultV1: Optional[v1CreateExternalSignerResultV1] = Field(
+        default=None
+    )
+    deleteExternalSignerResultV1: Optional[v1DeleteExternalSignerResultV1] = Field(
+        default=None
+    )
+    mintJwtResult: Optional[v1MintJwtResult] = Field(default=None)
+    addNotificationDomainsResult: Optional[v1AddNotificationDomainsResult] = Field(
+        default=None
+    )
+    deleteNotificationDomainsResult: Optional[v1DeleteNotificationDomainsResult] = (
+        Field(default=None)
+    )
+    initOauth2AuthenticateResult: Optional[v1InitOauth2AuthenticateResult] = Field(
+        default=None
+    )
+    createIpAllowlistsResult: Optional[v1CreateIpAllowlistsResult] = Field(default=None)
+    updateIpAllowlistRulesResult: Optional[v1UpdateIpAllowlistRulesResult] = Field(
+        default=None
+    )
+    setIpAllowlistEnforcementResult: Optional[v1SetIpAllowlistEnforcementResult] = (
+        Field(default=None)
+    )
+    deleteIpAllowlistsResult: Optional[v1DeleteIpAllowlistsResult] = Field(default=None)
+    tronSendTransactionResult: Optional[v1TronSendTransactionResult] = Field(
         default=None
     )
 
@@ -7267,13 +8354,36 @@ class v1RootUserParamsV5(TurnkeyBaseModel):
     )
 
 
+class v1RootUserParamsV6(TurnkeyBaseModel):
+    userName: str = Field(description="Human-readable name for a User.")
+    userEmail: Optional[str] = Field(
+        default=None, description="The user's email address."
+    )
+    userPhoneNumber: Optional[str] = Field(
+        default=None,
+        description="The user's phone number in E.164 format e.g. +13214567890",
+    )
+    apiKeys: List[v1ApiKeyParamsV2] = Field(
+        description="A list of API Key parameters. This field, if not needed, should be an empty array in your request body."
+    )
+    authenticators: List[v1AuthenticatorParamsV2] = Field(
+        description="A list of Authenticator parameters. This field, if not needed, should be an empty array in your request body."
+    )
+    oauthProviders: List[v1OauthProviderParamsV2] = Field(
+        description="A list of Oauth providers. This field, if not needed, should be an empty array in your request body."
+    )
+    walletAuthenticators: List[v1WalletAuthenticatorParams] = Field(
+        description="A list of wallet authenticators. This field, if not needed, should be an empty array in your request body."
+    )
+
+
 class v1SecretMetadata(TurnkeyBaseModel):
     secretId: str = Field(description="Unique identifier for the secret.")
     name: Optional[str] = Field(
         default=None, description="Optional human-readable name for the secret."
     )
     staticProperties: List[v1KeyValue] = Field(
-        description="Policy visible static properties bound to the secret at creation time."
+        description="Policy visible static properties bound to the secret at creation time. For display only: the enclave does not authenticate them in this view."
     )
     createdAtUnixMs: str = Field(
         description="Unix timestamp in milliseconds for when the secret was created."
@@ -7314,6 +8424,27 @@ class v1SessionProfile(TurnkeyBaseModel):
     updatedAt: externaldatav1Timestamp
 
 
+class v1SetIpAllowlistEnforcementIntent(TurnkeyBaseModel):
+    allowlistId: str = Field(description="Policy to update.")
+    enforced: bool = Field(description="Whether the policy is enforced.")
+
+
+class v1SetIpAllowlistEnforcementRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1SetIpAllowlistEnforcementIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1SetIpAllowlistEnforcementResult(TurnkeyBaseModel):
+    pass
+
+
 class v1SetIpAllowlistIntent(TurnkeyBaseModel):
     publicKey: Optional[str] = Field(
         default=None,
@@ -7351,8 +8482,9 @@ class v1SetIpAllowlistResult(TurnkeyBaseModel):
 
 class v1SetOrganizationFeatureIntent(TurnkeyBaseModel):
     name: v1FeatureName = Field(description="Name of the feature to set")
-    value: str = Field(
-        description="Optional value for the feature. Will override existing values if feature is already set."
+    value: Optional[str] = Field(
+        default=None,
+        description="Optional value for the feature. Will override existing values if feature is already set.",
     )
 
 
@@ -7398,7 +8530,7 @@ class v1SignRawPayloadIntentV2(TurnkeyBaseModel):
     )
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing the payload.",
+        description="The public key of the external signer to use for signing the payload. Only needed for external signer requests.",
     )
 
 
@@ -7439,7 +8571,7 @@ class v1SignRawPayloadsIntent(TurnkeyBaseModel):
     )
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing the payloads.",
+        description="The public key of the external signer to use for signing the payloads. Only needed for external signer requests.",
     )
 
 
@@ -7477,7 +8609,7 @@ class v1SignTransactionIntentV2(TurnkeyBaseModel):
     type: v1TransactionType
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing this transaction.",
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
     )
 
 
@@ -7497,6 +8629,13 @@ class v1SignTransactionResult(TurnkeyBaseModel):
     signedTransaction: str
 
 
+class v1Signature(TurnkeyBaseModel):
+    scheme: Optional[immutablemodelsv1SignatureScheme] = Field(default=None)
+    publicKey: Optional[str] = Field(default=None)
+    message: Optional[str] = Field(default=None)
+    signature: Optional[str] = Field(default=None)
+
+
 class v1SignupUsage(TurnkeyBaseModel):
     email: Optional[str] = Field(default=None)
     phoneNumber: Optional[str] = Field(default=None)
@@ -7511,6 +8650,17 @@ class v1SignupUsageV2(TurnkeyBaseModel):
     apiKeys: Optional[List[v1ApiKeyParamsV2]] = Field(default=None)
     authenticators: Optional[List[v1AuthenticatorParamsV2]] = Field(default=None)
     oauthProviders: Optional[List[v1OauthProviderParamsV2]] = Field(default=None)
+
+
+class v1SignupUsageV3(TurnkeyBaseModel):
+    email: Optional[str] = Field(default=None)
+    phoneNumber: Optional[str] = Field(default=None)
+    apiKeys: Optional[List[v1ApiKeyParamsV2]] = Field(default=None)
+    authenticators: Optional[List[v1AuthenticatorParamsV2]] = Field(default=None)
+    oauthProviders: Optional[List[v1OauthProviderParamsV2]] = Field(default=None)
+    walletAuthenticators: Optional[List[v1WalletAuthenticatorParams]] = Field(
+        default=None
+    )
 
 
 class v1SimpleClientExtensionResults(TurnkeyBaseModel):
@@ -7568,6 +8718,10 @@ class v1SolSendTransactionIntentV2(TurnkeyBaseModel):
     recentBlockhash: Optional[str] = Field(
         default=None,
         description="User-provided blockhash for replay protection / deadline control. If provided, it is used as-is, including for sponsored transactions (the transaction is only broadcastable while the blockhash is current). If omitted and sponsor=true, a fresh blockhash is fetched during execution.",
+    )
+    externalSignerPubkey: Optional[str] = Field(
+        default=None,
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
     )
 
 
@@ -7670,6 +8824,33 @@ class v1SolanaFailureDetails(TurnkeyBaseModel):
 class v1SolanaSendTransactionStatus(TurnkeyBaseModel):
     signature: Optional[str] = Field(
         default=None, description="The Solana transaction signature, if available."
+    )
+    fee: Optional[v1SolanaTransactionFee] = Field(
+        default=None,
+        description="Fee the landed transaction paid, including when it failed on chain, when available.",
+    )
+
+
+class v1SolanaTransactionFee(TurnkeyBaseModel):
+    feeLamports: Optional[str] = Field(
+        default=None,
+        description="Total fee the landed transaction paid, in lamports (meta.fee). Excludes rent.",
+    )
+    sponsoredRentLamports: Optional[str] = Field(
+        default=None,
+        description="Rent the paymaster covered for accounts this transaction created, in lamports, net of any rent swept back in the same transaction. Unset when none was sponsored. Not reduced if an account is later closed.",
+    )
+    totalCostUsd: Optional[str] = Field(
+        default=None,
+        description="Sponsored cost recorded for this transaction, in USD, at the token price used for billing: fee_cost_usd plus rent_cost_usd. Unset for non-sponsored and testnet transactions, and until the cost is recorded.",
+    )
+    feeCostUsd: Optional[str] = Field(
+        default=None,
+        description="The transaction fee portion of total_cost_usd, in USD.",
+    )
+    rentCostUsd: Optional[str] = Field(
+        default=None,
+        description="The sponsored rent portion of total_cost_usd, in USD. Unset when no rent was sponsored.",
     )
 
 
@@ -7994,6 +9175,36 @@ class v1StampLoginResult(TurnkeyBaseModel):
     )
 
 
+class v1SubjectIdentifier(TurnkeyBaseModel):
+    format: str = Field(description="Subject shape.")
+    email: Optional[str] = Field(default=None)
+    phone_number: Optional[str] = Field(default=None)
+    credential_id: Optional[str] = Field(default=None)
+    rp_id: Optional[str] = Field(default=None)
+    jwk: Optional[v1JsonWebKey] = Field(default=None)
+    iss: Optional[str] = Field(default=None)
+    sub: Optional[str] = Field(default=None)
+    aud: Optional[str] = Field(default=None)
+    type: Optional[str] = Field(default=None)
+    address: Optional[str] = Field(default=None)
+    domain: Optional[str] = Field(default=None)
+
+
+class v1SwapCharges(TurnkeyBaseModel):
+    executionUsd: Optional[str] = Field(
+        default=None,
+        description="Swap Execution: the provider's execution costs Turnkey pays, including DEX fees and price impact, the provider's fixed cost, destination gas, and provider fees. Present when fee_sponsorship is true.",
+    )
+    turnkeyFeeUsd: Optional[str] = Field(
+        default=None,
+        description="Swap Turnkey Fee: Turnkey's fee for a fee-sponsored swap. Present when fee_sponsorship is true.",
+    )
+    fixedRateAdjustmentUsd: Optional[str] = Field(
+        default=None,
+        description="Swap Fixed Rate: the difference between the 1:1 rate and the market rate. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Present when fixed_rate is true.",
+    )
+
+
 class v1SwapError(TurnkeyBaseModel):
     reason: str = Field(
         description="Stable machine-readable failure reason. One of ORIGIN_TRANSACTION_FAILED or PROVIDER_FILL_FAILED."
@@ -8006,6 +9217,18 @@ class v1SwapError(TurnkeyBaseModel):
     providerReason: Optional[str] = Field(
         default=None,
         description="Optional detail from the swap provider about why the fill did not complete, when available.",
+    )
+
+
+class v1SwapExecutionCall(TurnkeyBaseModel):
+    to: str = Field(
+        description="Call target. Empty for a Solana transaction, whose instructions are in data."
+    )
+    value: str = Field(
+        description="Native value in atomic units. Zero when the call sends none."
+    )
+    data: str = Field(
+        description="EVM calldata, or Solana instruction JSON. Solana execution adds the blockhash, lookup tables, and, when sponsored, the fee payer and rent instructions around this payload."
     )
 
 
@@ -8062,12 +9285,19 @@ class v1SwapQuoteV2(TurnkeyBaseModel):
         description="Provider-estimated completion time in seconds, when available.",
     )
     feeSponsorship: bool = Field(
-        description="Whether Turnkey pays the provider fees for this quote."
+        description="Whether Turnkey pays the execution costs for this quote."
     )
     fixedRate: bool = Field(description="Whether this quote uses a 1:1 fixed rate.")
     estimatedFixedRateAdjustmentUsd: Optional[str] = Field(
         default=None,
-        description="Estimated USD adjustment for the fixed rate. Present only for fixed-rate quotes. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Informational; the final amount is settled after execution.",
+        description="Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated USD adjustment for the fixed rate. Present only for fixed-rate quotes. Positive is a cost billed to you; negative is an earning credited against your transaction management charges at the end of the billing period. Informational; the final amount is settled after execution.",
+    )
+    estimatedCharges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Estimated charges this swap adds to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status.",
+    )
+    transactions: List[v1SwapExecutionCall] = Field(
+        description="Calls executed, in order, including approvals. On EVM, execution signs a batch or an EIP-7702 wrapper around these calls. On Solana, data is the instruction payload; execution adds the blockhash and address lookup tables, and when the swap is sponsored it also adds the fee payer and rent instructions."
     )
 
 
@@ -8106,7 +9336,7 @@ class v1SwapSpendingWindow(TurnkeyBaseModel):
 
 class v1SwapSponsorshipFeature(TurnkeyBaseModel):
     permitted: bool = Field(
-        description="Whether the billing parent holds this feature's signed permission. Quotes can use the feature only when it is permitted and its window is enabled."
+        description="Whether the billing parent holds this feature's signed permission, which enabling its spending window grants. Quotes can use the feature only when it is permitted and its window is enabled."
     )
     window: Optional[v1SwapSpendingWindow] = Field(
         default=None,
@@ -8125,6 +9355,7 @@ class v1TokenUsage(TurnkeyBaseModel):
     signup: Optional[v1SignupUsage] = Field(default=None)
     login: Optional[v1LoginUsage] = Field(default=None)
     signupV2: Optional[v1SignupUsageV2] = Field(default=None)
+    signupV3: Optional[v1SignupUsageV3] = Field(default=None)
 
 
 class v1TransactionHistoryAsset(TurnkeyBaseModel):
@@ -8198,6 +9429,56 @@ class v1TransportEncryptionSuite(str, Enum):
     TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V1 = (
         "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V1"
     )
+    TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V2 = (
+        "TRANSPORT_ENCRYPTION_SUITE_ENCLAVE_ENCRYPT_V2"
+    )
+
+
+class v1TronSendTransactionIntent(TurnkeyBaseModel):
+    from_: str = Field(
+        alias="from",
+        description="A wallet or private key Tron address (base58, starting with T) to send from. This does not support private key IDs.",
+    )
+    caip2: str = Field(
+        description="CAIP-2 chain ID (e.g., 'tron:728126428' for Tron mainnet). The reference is the decimal chain id."
+    )
+    to: str = Field(
+        description="Recipient Tron address (base58, starting with T). For a contract call, the contract address."
+    )
+    value: Optional[str] = Field(
+        default=None,
+        description="Amount of TRX to send, in SUN (1 TRX = 1,000,000 SUN). Required and positive for a transfer; optional call value for a contract call.",
+    )
+    data: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded call data. When set, the transaction is a contract call to 'to'.",
+    )
+    feeLimit: Optional[str] = Field(
+        default=None,
+        description="Maximum TRX, in SUN, a contract call may burn to pay for Energy (Tron's equivalent of gas). A cap, not a price: only the Energy used is charged, and staked Energy is used first. A call that needs more fails with OUT_OF_ENERGY. Only valid with data. Omit to have Turnkey estimate it.",
+    )
+    sponsor: Optional[bool] = Field(
+        default=None,
+        description="Whether Turnkey pays this transaction's fees. Not supported yet: must be false or unset.",
+    )
+    refBlockId: Optional[str] = Field(
+        default=None,
+        description="Hex ID (32 bytes) of the block the transaction references, as blockID in a node's getblock or getnowblock response. The transaction is only valid on the network that has this block, until about two days after it. Omit to have Turnkey reference the latest block when it sends.",
+    )
+    expiration: Optional[str] = Field(
+        default=None,
+        description="Milliseconds since the Unix epoch after which the transaction is invalid. Must be after timestamp; the network rejects one more than 24 hours past its latest block. Omit to have it expire 5 minutes after the newest approval, so the send must follow that approval within 5 minutes.",
+    )
+    timestamp: Optional[str] = Field(
+        default=None,
+        description="Milliseconds since the Unix epoch recorded as the transaction's creation time. Omit to use the activity's timestamp.",
+    )
+
+
+class v1TronSendTransactionResult(TurnkeyBaseModel):
+    sendTransactionStatusId: str = Field(
+        description="The send_transaction_status ID associated with the transaction submission"
+    )
 
 
 class v1TvcApp(TurnkeyBaseModel):
@@ -8225,10 +9506,19 @@ class v1TvcApp(TurnkeyBaseModel):
         description="The deployment currently designated to receive traffic. Null if no deployment for this app is deployed.",
     )
     publicDomain: str = Field(
-        description='The public domain for ingress to this TVC App (in the format "app-<ID>.turnkey.cloud").'
+        description='The public domain for ingress to this TVC App (in the format "app-<ID>.app.turnkey.cloud"). May contain multiple comma-separated hostnames.'
     )
     enableDebugModeDeployments: bool = Field(
         description="Whether this app permits debug-mode deployments. Set at app creation via CreateTvcAppIntent.enable_debug_mode_deployments and never updated thereafter. Debug-mode deployments expose logs and emit zero'd attestation PCRs, so remote attestation cannot succeed. The app's quorum key is therefore considered permanently insecure once enabled — a new app with a fresh quorum key must be created to return to a secure posture."
+    )
+    region: str = Field(
+        description="region this TVC App is deployed in, e.g. us-east-1 or ap-southeast-1. Set at app creation."
+    )
+    enableStaticEgressIps: bool = Field(
+        description="Whether this TVC app has static egress IPs enabled. Set at app creation."
+    )
+    staticEgressIps: List[str] = Field(
+        description="All possible shared static egress addresses for this TVC app's environment and region, if app has static IP enabled."
     )
 
 
@@ -8538,6 +9828,61 @@ class v1UpdateFiatOnRampCredentialResult(TurnkeyBaseModel):
     fiatOnRampCredentialId: str = Field(
         description="Unique identifier of the Fiat On-Ramp credential that was updated"
     )
+
+
+class v1UpdateFiatRampCredentialIntent(TurnkeyBaseModel):
+    credentialId: str = Field(
+        description="The ID of the fiat ramp credential to update"
+    )
+    provider: v1FiatRampProvider = Field(description="The fiat ramp provider")
+    apiKey: str = Field(
+        description="Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID"
+    )
+    encryptedSecret: str = Field(
+        description="Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key"
+    )
+
+
+class v1UpdateFiatRampCredentialRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1UpdateFiatRampCredentialIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1UpdateFiatRampCredentialResult(TurnkeyBaseModel):
+    credentialId: str = Field(
+        description="Unique identifier of the fiat ramp credential that was updated"
+    )
+
+
+class v1UpdateIpAllowlistRulesIntent(TurnkeyBaseModel):
+    allowlistId: str = Field(description="Policy to update.")
+    addRules: List[v1IpAllowlistIntentRule] = Field(
+        description="CIDRs to add. May be empty."
+    )
+    removeRules: List[str] = Field(description="CIDRs to remove. May be empty.")
+
+
+class v1UpdateIpAllowlistRulesRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1UpdateIpAllowlistRulesIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1UpdateIpAllowlistRulesResult(TurnkeyBaseModel):
+    pass
 
 
 class v1UpdateMfaPolicyIntent(TurnkeyBaseModel):
@@ -9063,7 +10408,7 @@ class v1UpsertSwapFeeSponsorshipLimitConfigIntent(TurnkeyBaseModel):
         description="Positive rolling window duration in minutes, at most 153722867."
     )
     enabled: bool = Field(
-        description="Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission."
+        description="Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum."
     )
 
 
@@ -9095,7 +10440,7 @@ class v1UpsertSwapFixedRateLimitConfigIntent(TurnkeyBaseModel):
         description="Positive rolling window duration in minutes, at most 153722867."
     )
     enabled: bool = Field(
-        description="Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission."
+        description="Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum."
     )
 
 
@@ -9113,6 +10458,127 @@ class v1UpsertSwapFixedRateLimitConfigRequest(TurnkeyBaseModel):
 class v1UpsertSwapFixedRateLimitConfigResult(TurnkeyBaseModel):
     organizationId: str = Field(
         description="Unique identifier of the organization the limit config was saved for."
+    )
+
+
+class v1UsageControlAggregationMethod(str, Enum):
+    USAGE_CONTROL_AGGREGATION_METHOD_SUM = "USAGE_CONTROL_AGGREGATION_METHOD_SUM"
+    USAGE_CONTROL_AGGREGATION_METHOD_COUNT = "USAGE_CONTROL_AGGREGATION_METHOD_COUNT"
+
+
+class v1UsageControlAggregationWindow(TurnkeyBaseModel):
+    rolling: Optional[v1UsageControlAggregationWindowRolling] = Field(
+        default=None, description="Uses a rolling time window."
+    )
+    infinite: Optional[v1UsageControlAggregationWindowInfinite] = Field(
+        default=None, description="Uses all matching data without a time limit."
+    )
+
+
+class v1UsageControlAggregationWindowInfinite(TurnkeyBaseModel):
+    pass
+
+
+class v1UsageControlAggregationWindowRolling(TurnkeyBaseModel):
+    duration: int = Field(description="Duration of the rolling window, in seconds.")
+
+
+class v1UsageControlBudget(TurnkeyBaseModel):
+    method: v1UsageControlAggregationMethod = Field(
+        description="Method that aggregates matching data points."
+    )
+    limit: str = Field(
+        description="Non-negative base-10 decimal string with at most 46 integer digits and 32 fractional digits."
+    )
+    window: v1UsageControlAggregationWindow = Field(
+        description="Time window for the aggregation."
+    )
+
+
+class v1UsageControlDataSource(TurnkeyBaseModel):
+    chainAssetTransfer: Optional[v1UsageControlDataSourceChainAssetTransfer] = Field(
+        default=None,
+        description="Uses transfers of the listed on-chain assets as input data.",
+    )
+    activityExecution: Optional[v1UsageControlDataSourceActivityExecution] = Field(
+        default=None, description="Uses executed Turnkey activities as input data."
+    )
+
+
+class v1UsageControlDataSourceActivityExecution(TurnkeyBaseModel):
+    pass
+
+
+class v1UsageControlDataSourceChainAssetTransfer(TurnkeyBaseModel):
+    definition: List[v1UsageControlDataSourceChainAssetTransferDefinition] = Field(
+        description="Assets whose transfers are included in the data source."
+    )
+
+
+class v1UsageControlDataSourceChainAssetTransferDefinition(TurnkeyBaseModel):
+    caip19: str = Field(description="CAIP-19 identifier for the asset.")
+    decimals: int = Field(
+        description="Integer between 0 and 32 (inclusive) that specifies the number of decimal places for the asset."
+    )
+
+
+class v1UsageControlScope(TurnkeyBaseModel):
+    user: Optional[v1UsageControlScopeUser] = Field(
+        default=None,
+        description="Limits the scope of the usage control to particular Users.",
+    )
+    wallet: Optional[v1UsageControlScopeWallet] = Field(
+        default=None,
+        description="Limits the scope of the usage control to particular Wallets.",
+    )
+    walletAccount: Optional[v1UsageControlScopeWalletAccount] = Field(
+        default=None,
+        description="Limits the scope of the usage control to particular Wallet Accounts.",
+    )
+    activity: Optional[v1UsageControlScopeActivity] = Field(
+        default=None,
+        description="Limits the scope of the usage control to particular Activity Types.",
+    )
+
+
+class v1UsageControlScopeActivity(TurnkeyBaseModel):
+    types: List[str] = Field(
+        description="List of Activity Types for which the control will capture the usage. If empty, the control will apply to all supported Activity Types."
+    )
+
+
+class v1UsageControlScopeAggregation(str, Enum):
+    USAGE_CONTROL_SCOPE_AGGREGATION_SHARED = "USAGE_CONTROL_SCOPE_AGGREGATION_SHARED"
+    USAGE_CONTROL_SCOPE_AGGREGATION_PER = "USAGE_CONTROL_SCOPE_AGGREGATION_PER"
+
+
+class v1UsageControlScopeUser(TurnkeyBaseModel):
+    ids: List[str] = Field(
+        description="List of User IDs for which the control will capture the usage. If empty, the control will apply to all Users."
+    )
+    aggregation: Optional[v1UsageControlScopeAggregation] = Field(
+        default=None,
+        description="Defines how the usage control is aggregated for the specified Users.",
+    )
+
+
+class v1UsageControlScopeWallet(TurnkeyBaseModel):
+    ids: List[str] = Field(
+        description="List of Wallet IDs for which the control will capture the usage. If empty, the control will apply to all Wallets."
+    )
+    aggregation: Optional[v1UsageControlScopeAggregation] = Field(
+        default=None,
+        description="Defines how the usage control is aggregated for the specified Wallets.",
+    )
+
+
+class v1UsageControlScopeWalletAccount(TurnkeyBaseModel):
+    addresses: List[str] = Field(
+        description="List of Wallet Account addresses for which the control will capture the usage. If empty, the control will apply to all Wallet Accounts."
+    )
+    aggregation: Optional[v1UsageControlScopeAggregation] = Field(
+        default=None,
+        description="Defines how the usage control is aggregated for the specified Wallet Accounts.",
     )
 
 
@@ -9145,6 +10611,9 @@ class v1User(TurnkeyBaseModel):
     updatedAt: externaldatav1Timestamp
     mfaPolicies: List[v1MfaPolicy] = Field(
         description="A list of MFA Policies that define multi-factor authentication requirements for this user."
+    )
+    walletAuthenticators: List[v1WalletAuthenticator] = Field(
+        description="A list of wallet authenticators (externally-owned Ethereum or Solana accounts used to authenticate). If not needed, this should be an empty array."
     )
 
 
@@ -9243,160 +10712,25 @@ class v1ValidateTvcImageResponse(TurnkeyBaseModel):
     resolvedImageDigest: Optional[str] = Field(default=None)
 
 
-class v1VelocityControlAggregation(TurnkeyBaseModel):
-    method: v1VelocityControlAggregationMethod = Field(
-        description="Method that aggregates matching data points."
+class v1VerificationClaims(TurnkeyBaseModel):
+    jti: str = Field(description="Unique identifier for this verification.")
+    iss: str = Field(description="Issuer. https://id.turnkey.com.")
+    aud: str = Field(
+        description="Audience. urn:turnkey:org:<organization id>, urn:turnkey:org:<parent organization id>:suborgs, or urn:turnkey:parent-orgs."
     )
-    operator: v1VelocityControlAggregationOperator = Field(
-        description="Comparison between the aggregate and the threshold."
+    cnf: v1Confirmation = Field(
+        description="Ephemeral P-256 key that signs the attested stamp."
     )
-    threshold: str = Field(
-        description="Non-negative base-10 decimal string with at most 38 total digits and 18 fractional digits."
+    nonce: str = Field(description="Hex SHA-256 of the ephemeral P-256 key.")
+    auth_method: str = Field(description="Authentication method that was verified.")
+    sub_id: v1SubjectIdentifier = Field(
+        description="Subject of the verified authentication method. format selects which fields are set."
     )
-    window: v1VelocityControlAggregationWindow = Field(
-        description="Time window for the aggregation."
+    scope: str = Field(
+        description="session_profile:<uuid>. The nil UUID is used when no session profile is set."
     )
-    groupBy: v1VelocityControlAggregationGroupBy = Field(
-        description="Scope that partitions matching data before aggregation."
-    )
-
-
-class v1VelocityControlAggregationGroupBy(TurnkeyBaseModel):
-    organization: Optional[v1VelocityControlAggregationGroupByOrganization] = Field(
-        default=None, description="Uses one shared bucket for the Organization."
-    )
-    user: Optional[v1VelocityControlAggregationGroupByUser] = Field(
-        default=None, description="Uses one bucket for each User."
-    )
-    wallet: Optional[v1VelocityControlAggregationGroupByWallet] = Field(
-        default=None, description="Uses one bucket for each Wallet."
-    )
-
-
-class v1VelocityControlAggregationGroupByOrganization(TurnkeyBaseModel):
-    pass
-
-
-class v1VelocityControlAggregationGroupByUser(TurnkeyBaseModel):
-    pass
-
-
-class v1VelocityControlAggregationGroupByWallet(TurnkeyBaseModel):
-    pass
-
-
-class v1VelocityControlAggregationMethod(str, Enum):
-    VELOCITY_CONTROL_AGGREGATION_METHOD_SUM = "VELOCITY_CONTROL_AGGREGATION_METHOD_SUM"
-    VELOCITY_CONTROL_AGGREGATION_METHOD_COUNT = (
-        "VELOCITY_CONTROL_AGGREGATION_METHOD_COUNT"
-    )
-
-
-class v1VelocityControlAggregationOperator(str, Enum):
-    VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN = (
-        "VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN"
-    )
-    VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN_OR_EQUAL = (
-        "VELOCITY_CONTROL_AGGREGATION_OPERATOR_LESS_THAN_OR_EQUAL"
-    )
-    VELOCITY_CONTROL_AGGREGATION_OPERATOR_EQUAL = (
-        "VELOCITY_CONTROL_AGGREGATION_OPERATOR_EQUAL"
-    )
-    VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN_OR_EQUAL = (
-        "VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN_OR_EQUAL"
-    )
-    VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN = (
-        "VELOCITY_CONTROL_AGGREGATION_OPERATOR_GREATER_THAN"
-    )
-
-
-class v1VelocityControlAggregationWindow(TurnkeyBaseModel):
-    rolling: Optional[v1VelocityControlAggregationWindowRolling] = Field(
-        default=None, description="Uses a rolling time window."
-    )
-    infinite: Optional[v1VelocityControlAggregationWindowInfinite] = Field(
-        default=None, description="Uses all matching data without a time limit."
-    )
-
-
-class v1VelocityControlAggregationWindowInfinite(TurnkeyBaseModel):
-    pass
-
-
-class v1VelocityControlAggregationWindowRolling(TurnkeyBaseModel):
-    duration: int = Field(description="Duration of the rolling window, in seconds.")
-
-
-class v1VelocityControlDataSource(TurnkeyBaseModel):
-    chainAssetTransfer: Optional[v1VelocityControlDataSourceChainAssetTransfer] = Field(
-        default=None,
-        description="Uses transfers of the listed on-chain assets as input data.",
-    )
-    activityExecution: Optional[v1VelocityControlDataSourceActivityExecution] = Field(
-        default=None, description="Uses executed Turnkey activities as input data."
-    )
-
-
-class v1VelocityControlDataSourceActivityExecution(TurnkeyBaseModel):
-    filter: Optional[v1VelocityControlDataSourceActivityExecutionFilter] = Field(
-        default=None, description="Filters activity executions by type."
-    )
-
-
-class v1VelocityControlDataSourceActivityExecutionFilter(TurnkeyBaseModel):
-    activity: Optional[List[v1VelocityControlDataSourceFilterActivity]] = Field(
-        default=None, description="Activity types whose executions are included."
-    )
-
-
-class v1VelocityControlDataSourceChainAssetTransfer(TurnkeyBaseModel):
-    definition: List[v1VelocityControlDataSourceChainAssetTransferDefinition] = Field(
-        description="Assets whose transfers are included in the data source."
-    )
-    filter: Optional[v1VelocityControlDataSourceChainAssetTransferFilter] = Field(
-        default=None, description="Filters asset transfers by activity type."
-    )
-    phase: Optional[v1VelocityControlDataSourcePhase] = Field(
-        default=None, description="Selects when to measure an asset transfer."
-    )
-
-
-class v1VelocityControlDataSourceChainAssetTransferDefinition(TurnkeyBaseModel):
-    caip19: str = Field(description="CAIP-19 identifier for the asset.")
-    decimals: int = Field(
-        description="Integer between 0 and 255 (inclusive) that specifies the number of decimal places for the asset."
-    )
-
-
-class v1VelocityControlDataSourceChainAssetTransferFilter(TurnkeyBaseModel):
-    activity: Optional[List[v1VelocityControlDataSourceFilterActivity]] = Field(
-        default=None, description="Activity types whose asset transfers are included."
-    )
-
-
-class v1VelocityControlDataSourceFilterActivity(TurnkeyBaseModel):
-    activityType: str = Field(
-        description="Name of an activity type to include, such as `ACTIVITY_TYPE_SOL_SEND_TRANSACTION`."
-    )
-
-
-class v1VelocityControlDataSourcePhase(TurnkeyBaseModel):
-    signature: Optional[v1VelocityControlDataSourcePhaseSignature] = Field(
-        default=None,
-        description="Measures the transfer when Turnkey signs the transaction and returns it to the user.",
-    )
-    submission: Optional[v1VelocityControlDataSourcePhaseSubmission] = Field(
-        default=None,
-        description="Reserved for future use. Measures the transfer after the transaction lands on chain.",
-    )
-
-
-class v1VelocityControlDataSourcePhaseSignature(TurnkeyBaseModel):
-    pass
-
-
-class v1VelocityControlDataSourcePhaseSubmission(TurnkeyBaseModel):
-    pass
+    iat: str = Field(description="Issued-at time, in seconds since the epoch.")
+    exp: str = Field(description="Expiration time, in seconds since the epoch.")
 
 
 class v1VerifyOtpIntent(TurnkeyBaseModel):
@@ -9427,6 +10761,19 @@ class v1VerifyOtpIntentV2(TurnkeyBaseModel):
     )
 
 
+class v1VerifyOtpIntentV3(TurnkeyBaseModel):
+    otpId: str = Field(
+        description="UUID representing an OTP flow. A new UUID is created for each init OTP activity."
+    )
+    encryptedOtpBundle: str = Field(
+        description="Encrypted bundle containing the OTP code and a client-generated public key. Turnkey's secure enclaves will decrypt this bundle, verify the OTP code, and issue a verification token. Encrypted using the target encryption key provided in the INIT_OTP activity result."
+    )
+    expirationSeconds: Optional[str] = Field(
+        default=None,
+        description="Expiration window (in seconds) indicating how long the verification token is valid for. If not provided, a default of 1 hour will be used. Maximum value is 86400 seconds (24 hours)",
+    )
+
+
 class v1VerifyOtpRequest(TurnkeyBaseModel):
     type: str
     timestampMs: str = Field(
@@ -9442,6 +10789,36 @@ class v1VerifyOtpRequest(TurnkeyBaseModel):
 class v1VerifyOtpResult(TurnkeyBaseModel):
     verificationToken: str = Field(
         description="Signed JWT containing a unique id, expiry, verification type, contact. Verification status of a user is updated when the token is consumed (in OTP_LOGIN requests)"
+    )
+
+
+class v1VerifyWalletAuthenticatorIntent(TurnkeyBaseModel):
+    message: str = Field(
+        description="SIWE or SIWS message. Ump accepts only the Turnkey supported login template."
+    )
+    signature: str = Field(
+        description="Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature."
+    )
+    publicKey: str = Field(
+        description="Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex."
+    )
+
+
+class v1VerifyWalletAuthenticatorRequest(TurnkeyBaseModel):
+    type: str
+    timestampMs: str = Field(
+        description="Timestamp (in milliseconds) of the request, used to verify liveness of user requests."
+    )
+    organizationId: str = Field(
+        description="Unique identifier for a given Organization."
+    )
+    parameters: v1VerifyWalletAuthenticatorIntent
+    generateAppProofs: Optional[bool] = Field(default=None)
+
+
+class v1VerifyWalletAuthenticatorResult(TurnkeyBaseModel):
+    verificationToken: str = Field(
+        description="Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key."
     )
 
 
@@ -9528,6 +10905,40 @@ class v1WalletAccountParams(TurnkeyBaseModel):
     name: Optional[str] = Field(
         default=None, description="Optional human-readable name for the account."
     )
+
+
+class v1WalletAuthenticator(TurnkeyBaseModel):
+    walletAuthenticatorId: str = Field(
+        description="Unique identifier for a wallet authenticator."
+    )
+    type: v1WalletAuthenticatorType = Field(
+        description="Network this authenticator belongs to."
+    )
+    address: str = Field(description="Normalized account address.")
+    domain: str = Field(description="SIWE/SIWS domain this authenticator is bound to.")
+    createdAt: externaldatav1Timestamp
+    updatedAt: externaldatav1Timestamp
+
+
+class v1WalletAuthenticatorParams(TurnkeyBaseModel):
+    type: v1WalletAuthenticatorType = Field(
+        description="Network this authenticator belongs to."
+    )
+    address: str = Field(
+        description="Account address. Ethereum addresses are stored lowercase with a 0x prefix. Solana addresses are canonical base58."
+    )
+    domain: str = Field(
+        description="SIWE/SIWS domain this authenticator is bound to. Host only, lowercased."
+    )
+    verificationToken: Optional[str] = Field(
+        default=None,
+        description="Wallet verification JWT for this claim. Omit to attach the authenticator unverified.",
+    )
+
+
+class v1WalletAuthenticatorType(str, Enum):
+    WALLET_AUTHENTICATOR_TYPE_ETHEREUM = "WALLET_AUTHENTICATOR_TYPE_ETHEREUM"
+    WALLET_AUTHENTICATOR_TYPE_SOLANA = "WALLET_AUTHENTICATOR_TYPE_SOLANA"
 
 
 class v1WalletKitSettingsParams(TurnkeyBaseModel):
@@ -9853,15 +11264,81 @@ class GetGasUsageInput(TurnkeyBaseModel):
     body: GetGasUsageBody
 
 
+class GetIndicativeSwapQuoteResponse(TurnkeyBaseModel):
+    provider: str = Field(description="Swap provider that produced this quote.")
+    outputAmount: str = Field(
+        description="Estimated base-unit amount of the output asset."
+    )
+    minOutputAmount: str = Field(
+        description="Minimum base-unit amount of the output asset after slippage."
+    )
+    slippageBps: Optional[str] = Field(
+        default=None,
+        description="Slippage tolerance in basis points the provider applied.",
+    )
+    clientFeeBps: str = Field(
+        description='Client app fee in basis points included in this quote. "0" when no client fee applies.'
+    )
+    estimatedTimeSeconds: Optional[str] = Field(
+        default=None,
+        description="Provider's estimated time to complete the swap, in seconds.",
+    )
+    feeSponsorship: bool = Field(
+        description="Whether this quote has Turnkey paying the execution costs."
+    )
+    fixedRate: bool = Field(description="Whether this quote uses a 1:1 fixed rate.")
+    estimatedFixedRateAdjustmentUsd: Optional[str] = Field(
+        default=None,
+        description="Deprecated: use estimated_charges.fixed_rate_adjustment_usd. Estimated fixed-rate adjustment in USD from the customer's side: positive is a cost, negative an earning. Present only for fixed-rate quotes the provider priced.",
+    )
+    estimatedCharges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Estimated charges this swap would add to your invoice, one field per swap line item. Present when fee_sponsorship or fixed_rate is true.",
+    )
+
+
+class GetIndicativeSwapQuoteBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    signWith: str = Field(
+        description="Wallet account address that would send the input asset. It must belong to the organization."
+    )
+    inputToken: str = Field(description="CAIP-19 asset ID for the input asset.")
+    outputToken: str = Field(description="CAIP-19 asset ID for the output asset.")
+    inputAmount: str = Field(description="Exact base-unit amount of the input asset.")
+    slippageBps: Optional[str] = Field(
+        default=None,
+        description="Maximum allowed slippage in basis points, at most 5000. When omitted, the provider chooses the slippage.",
+    )
+    destinationAddress: Optional[str] = Field(
+        default=None,
+        description="Raw public address that would receive the output asset. Required for cross-protocol swaps and rejected otherwise.",
+    )
+    feeSponsorship: Optional[bool] = Field(
+        default=None,
+        description="Preview the price with Turnkey paying the provider fees. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
+    )
+    fixedRate: Optional[bool] = Field(
+        default=None,
+        description="Preview a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.",
+    )
+
+
+class GetIndicativeSwapQuoteInput(TurnkeyBaseModel):
+    body: GetIndicativeSwapQuoteBody
+
+
 class GetIpAllowlistResponse(TurnkeyBaseModel):
     allowlist: v1IpAllowlist
 
 
 class GetIpAllowlistBody(TurnkeyBaseModel):
     organizationId: Optional[str] = None
+    allowlistType: v1IpAllowlistType = Field(
+        description="An organization policy applies to that organization only. An API key policy applies to the organization family."
+    )
     publicKey: Optional[str] = Field(
         default=None,
-        description="If provided, return only the allowlist for this specific API key.",
+        description="Required for an API key policy. Absent for an organization policy.",
     )
 
 
@@ -10199,6 +11676,10 @@ class GetSwapStatusResponse(TurnkeyBaseModel):
     destinationAddress: Optional[str] = Field(
         default=None, description="Address that receives the output asset."
     )
+    charges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Final charges this swap added to your invoice, one field per swap line item. Present once a fee-sponsored or fixed-rate swap's costs are settled; a swap that failed or was refunded settles at zero.",
+    )
 
 
 class GetSwapStatusBody(TurnkeyBaseModel):
@@ -10292,6 +11773,30 @@ class GetTvcDeploymentProvisioningDetailsInput(TurnkeyBaseModel):
     body: GetTvcDeploymentProvisioningDetailsBody
 
 
+class GetTvcManifestGenerationInfoResponse(TurnkeyBaseModel):
+    nonce: int
+    namespace: str
+    pcr0: str
+    pcr1: str
+    pcr2: str
+    pcr3: str
+    qosVersion: str
+    defaultDnsResolvers: Optional[List[str]] = Field(default=None)
+
+
+class GetTvcManifestGenerationInfoBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    appId: str
+    qosVersion: Optional[str] = Field(
+        default=None,
+        description="QOS version of the deployment. Defaults to the latest recommended TVC QOS version.",
+    )
+
+
+class GetTvcManifestGenerationInfoInput(TurnkeyBaseModel):
+    body: GetTvcManifestGenerationInfoBody
+
+
 class GetTvcQosVersionsResponse(TurnkeyBaseModel):
     availableVersions: List[str] = Field(
         description="QOS versions supported for new TVC deployments."
@@ -10374,6 +11879,21 @@ class GetWalletAddressBalancesBody(TurnkeyBaseModel):
 
 class GetWalletAddressBalancesInput(TurnkeyBaseModel):
     body: GetWalletAddressBalancesBody
+
+
+class GetWalletAuthenticatorsResponse(TurnkeyBaseModel):
+    walletAuthenticators: List[v1WalletAuthenticator] = Field(
+        description="A list of wallet authenticators."
+    )
+
+
+class GetWalletAuthenticatorsBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    userId: str = Field(description="Unique identifier for a given user.")
+
+
+class GetWalletAuthenticatorsInput(TurnkeyBaseModel):
+    body: GetWalletAuthenticatorsBody
 
 
 class GetActivitiesResponse(TurnkeyBaseModel):
@@ -10552,6 +12072,41 @@ class ListEthTransactionHistoryInput(TurnkeyBaseModel):
     body: ListEthTransactionHistoryBody
 
 
+class GetFiatOffRampQuotesResponse(TurnkeyBaseModel):
+    quotes: List[v1FiatOffRampQuote] = Field(
+        description="One quote per provider and payment method that can serve this route. Empty when none can."
+    )
+
+
+class GetFiatOffRampQuotesBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    cryptoAmount: str = Field(
+        description='Crypto amount the user wants to sell, in major units of the caip19 asset. For example, "0.05" for 0.05 ETH. The wallet address is not part of this query.'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency the user receives, for example USD."
+    )
+    caip19: str = Field(
+        description="CAIP-19 asset to sell. Each value is supported for both Coinbase and MoonPay sell, the same set as on-ramp."
+    )
+    countryCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-1 alpha-2 country code of the selling user, for example US. When omitted, the country is taken from the location of the request.",
+    )
+    countrySubdivisionCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.",
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None,
+        description="Quote sandbox credentials when true. Defaults to false.",
+    )
+
+
+class GetFiatOffRampQuotesInput(TurnkeyBaseModel):
+    body: GetFiatOffRampQuotesBody
+
+
 class ListFiatOnRampCredentialsResponse(TurnkeyBaseModel):
     fiatOnRampCredentials: List[v1FiatOnRampCredential]
 
@@ -10562,6 +12117,54 @@ class ListFiatOnRampCredentialsBody(TurnkeyBaseModel):
 
 class ListFiatOnRampCredentialsInput(TurnkeyBaseModel):
     body: ListFiatOnRampCredentialsBody
+
+
+class GetFiatOnRampQuotesResponse(TurnkeyBaseModel):
+    quotes: List[v1FiatOnRampQuote] = Field(
+        description="One quote per provider and payment method that can serve this route. Empty when none can."
+    )
+
+
+class GetFiatOnRampQuotesBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    fiatAmount: str = Field(
+        description='Fiat amount the user wants to spend, in major units of fiat_currency_code. For example, "100" for 100 USD.'
+    )
+    fiatCurrencyCode: v1FiatRampCurrency = Field(
+        description="Fiat currency for fiat_amount, for example USD."
+    )
+    caip19: str = Field(description="CAIP-19 asset to buy.")
+    countryCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-1 alpha-2 country code of the purchasing user, for example US. When omitted, the country is taken from the location of the request.",
+    )
+    countrySubdivisionCode: Optional[str] = Field(
+        default=None,
+        description="ISO 3166-2 subdivision code, for example NY. When omitted for a US visitor, the subdivision is taken from the location of the request.",
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None,
+        description="Quote sandbox credentials when true. Defaults to false.",
+    )
+
+
+class GetFiatOnRampQuotesInput(TurnkeyBaseModel):
+    body: GetFiatOnRampQuotesBody
+
+
+class ListIpAllowlistsResponse(TurnkeyBaseModel):
+    allowlists: List[v1IpAllowlist]
+
+
+class ListIpAllowlistsBody(TurnkeyBaseModel):
+    organizationId: Optional[str] = None
+    allowlistType: Optional[v1IpAllowlistType] = Field(
+        default=None, description="Omitted, the list returns both."
+    )
+
+
+class ListIpAllowlistsInput(TurnkeyBaseModel):
+    body: ListIpAllowlistsBody
 
 
 class ListOauth2CredentialsResponse(TurnkeyBaseModel):
@@ -10678,7 +12281,7 @@ class GetSubOrgIdsBody(TurnkeyBaseModel):
     organizationId: Optional[str] = None
     filterType: Optional[str] = Field(
         default=None,
-        description="Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'WALLET_ACCOUNT_ADDRESS' or 'PUBLIC_KEY'",
+        description="Specifies the type of filter to apply, i.e 'CREDENTIAL_ID', 'NAME', 'USERNAME', 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'WALLET_ACCOUNT_ADDRESS', 'WALLET_AUTH_TOKEN', or 'PUBLIC_KEY'",
     )
     filterValue: Optional[str] = Field(
         default=None,
@@ -10799,7 +12402,7 @@ class GetVerifiedSubOrgIdsBody(TurnkeyBaseModel):
     organizationId: Optional[str] = None
     filterType: Optional[str] = Field(
         default=None,
-        description="Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', or 'PUBLIC_KEY'",
+        description="Specifies the type of filter to apply, i.e 'EMAIL', 'PHONE_NUMBER', 'OIDC_TOKEN', 'OAUTH_CLAIM', 'PUBLIC_KEY', or 'WALLET_AUTH_TOKEN'.",
     )
     filterValue: Optional[str] = Field(
         default=None,
@@ -10983,6 +12586,55 @@ class CreateAuthenticatorsInput(TurnkeyBaseModel):
     body: CreateAuthenticatorsBody
 
 
+class CreateExternalSignerResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    publicKey: str = Field(
+        description="Hex-encoded public key of the created external signer."
+    )
+
+
+class CreateExternalSignerBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    name: str = Field(
+        description="Human-readable name for the external signer. Must be between 1 and 256 characters."
+    )
+    publicKey: str = Field(description="Hex-encoded public key of the external signer.")
+
+
+class CreateExternalSignerInput(TurnkeyBaseModel):
+    body: CreateExternalSignerBody
+
+
+class CreateFiatOffRampSessionResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    offRampUrl: str = Field(
+        description="URL of the fiat off-ramp session for the saved quote."
+    )
+    offRampTransactionId: str = Field(
+        description="Unique identifier used to retrieve transaction statuses for a given fiat off-ramp flow."
+    )
+
+
+class CreateFiatOffRampSessionBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    quoteId: str = Field(
+        description="Identifier of a saved fiat off-ramp quote. Returned by GetFiatOffRampQuotes."
+    )
+    walletAddress: str = Field(
+        description="Wallet address for this sale. Coinbase uses it as the source address. MoonPay uses it as the refund address; the user deposits the crypto to MoonPay separately."
+    )
+    redirectUrl: Optional[str] = Field(
+        default=None,
+        description="URL the provider redirects to after the user submits the sell. Required when the saved quote is from Coinbase. When set for MoonPay, it is included in the signed sell URL so MoonPay can append the deposit address.",
+    )
+
+
+class CreateFiatOffRampSessionInput(TurnkeyBaseModel):
+    body: CreateFiatOffRampSessionBody
+
+
 class CreateFiatOnRampCredentialResponse(TurnkeyBaseModel):
     activity: v1Activity
     fiatOnRampCredentialId: str = Field(
@@ -11019,6 +12671,57 @@ class CreateFiatOnRampCredentialInput(TurnkeyBaseModel):
     body: CreateFiatOnRampCredentialBody
 
 
+class CreateFiatOnRampSessionResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    onRampUrl: str = Field(
+        description="URL of the fiat on-ramp session for the saved quote."
+    )
+    onRampTransactionId: str = Field(
+        description="Unique identifier used to retrieve transaction statuses for a given fiat on-ramp flow."
+    )
+
+
+class CreateFiatOnRampSessionBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    quoteId: str = Field(
+        description="Identifier of a saved fiat on-ramp quote. Returned by GetFiatOnRampQuotes."
+    )
+    walletAddress: str = Field(
+        description="Destination wallet address for the buy transaction."
+    )
+
+
+class CreateFiatOnRampSessionInput(TurnkeyBaseModel):
+    body: CreateFiatOnRampSessionBody
+
+
+class CreateFiatRampCredentialResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    credentialId: str = Field(
+        description="Unique identifier of the fiat ramp credential that was created"
+    )
+
+
+class CreateFiatRampCredentialBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    provider: v1FiatRampProvider = Field(description="The fiat ramp provider")
+    apiKey: str = Field(
+        description="Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID"
+    )
+    encryptedSecret: str = Field(
+        description="Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key"
+    )
+    sandboxMode: Optional[bool] = Field(
+        default=None, description="If the credential is a sandbox credential"
+    )
+
+
+class CreateFiatRampCredentialInput(TurnkeyBaseModel):
+    body: CreateFiatRampCredentialBody
+
+
 class CreateInvitationsResponse(TurnkeyBaseModel):
     activity: v1Activity
     invitationIds: List[str] = Field(description="A list of Invitation IDs")
@@ -11032,6 +12735,21 @@ class CreateInvitationsBody(TurnkeyBaseModel):
 
 class CreateInvitationsInput(TurnkeyBaseModel):
     body: CreateInvitationsBody
+
+
+class CreateIpAllowlistsResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    allowlistIds: List[str] = Field(description="Identifiers of the created policies.")
+
+
+class CreateIpAllowlistsBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    allowlists: List[v1IpAllowlistParams] = Field(description="Policies to create.")
+
+
+class CreateIpAllowlistsInput(TurnkeyBaseModel):
+    body: CreateIpAllowlistsBody
 
 
 class CreateMfaPolicyResponse(TurnkeyBaseModel):
@@ -11174,6 +12892,12 @@ class CreatePrivateKeysResponse(TurnkeyBaseModel):
     privateKeys: List[v1PrivateKeyResult] = Field(
         description="A list of Private Key IDs and addresses."
     )
+    externalSignerEncryptedPrivateKeys: Optional[
+        List[v1ExternalSignerEncryptedPrivateKey]
+    ] = Field(
+        default=None,
+        description="For keys created by an external signer, the encrypted private keys the signer returned, in the same order as private_keys, so the signer's operator can back them up. Empty for keys Turnkey creates.",
+    )
 
 
 class CreatePrivateKeysBody(TurnkeyBaseModel):
@@ -11182,7 +12906,11 @@ class CreatePrivateKeysBody(TurnkeyBaseModel):
     privateKeys: List[v1PrivateKeyParams] = Field(description="A list of Private Keys.")
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for creating the private keys.",
+        description="The public key of the external signer to use for creating the private keys. Only needed for external signer requests.",
+    )
+    externalSignerWrappingKeyId: Optional[str] = Field(
+        default=None,
+        description="The object ID of the wrapping key the external signer will use when creating the private keys. Only needed for external signer requests.",
     )
 
 
@@ -11389,11 +13117,15 @@ class CreateSwapQuoteBody(TurnkeyBaseModel):
     )
     feeSponsorship: Optional[bool] = Field(
         default=None,
-        description="When true, Turnkey pays the provider fees for this swap and invoices them to the billing parent organization. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
+        description="When true, Turnkey pays the execution costs for this swap and invoices them to the billing parent organization as Swap Execution. Requires the FEATURE_NAME_SWAP_FEE_SPONSORSHIP organization feature. Defaults to false.",
     )
     fixedRate: Optional[bool] = Field(
         default=None,
         description="When true, requests a 1:1 conversion before fees between supported stablecoins. Requires the FEATURE_NAME_SWAP_FIXED_RATE organization feature. Defaults to false.",
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code), exactly one schema 0 suffix with a 0x prefix. Turnkey quotes the swap through the Relay Depository, which adds a solver execution fee, and places the suffix at the end of the deposit transaction input. If the route swaps your input token before the deposit and the fill fails, you may receive a refund in the deposited token, less gas costs. Valid only for swaps whose input asset is on an EVM chain.",
     )
 
 
@@ -11453,6 +13185,14 @@ class CreateTvcAppBody(TurnkeyBaseModel):
         default=None,
         description="When true, this app may create deployments in debug-mode. Debug-mode deployments expose logs and emit zero'd attestation PCRs, so remote attestation cannot succeed. Cannot be changed after app creation. Setting this true means the app's quorum key is considered permanently insecure, and a new app with a fresh quorum key must be created. Default if not provided: false.",
     )
+    region: Optional[str] = Field(
+        default=None,
+        description="AWS region in which to place this TVC application. Allowed values: us-east-1, ap-southeast-1. Default if not provided: us-east-1.",
+    )
+    enableStaticEgressIps: Optional[bool] = Field(
+        default=None,
+        description="Enables static egress IPs for this TVC app. Requires enableEgress to be true. Set at app creation. Default if not provided: false.",
+    )
 
 
 class CreateTvcAppInput(TurnkeyBaseModel):
@@ -11511,6 +13251,9 @@ class CreateTvcDeploymentBody(TurnkeyBaseModel):
     )
     instanceSizeRam: Optional[int] = Field(
         default=None, description="Optional desired instance memory size in GiB."
+    )
+    qosManifest: Optional[str] = Field(
+        default=None, description="Optional client-generated QOS manifest."
     )
 
 
@@ -11678,6 +13421,28 @@ class CreateWalletAccountsInput(TurnkeyBaseModel):
     body: CreateWalletAccountsBody
 
 
+class CreateWalletAuthenticatorsResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators created."
+    )
+
+
+class CreateWalletAuthenticatorsBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    userId: str = Field(
+        description="The ID of the User to add wallet authenticators to."
+    )
+    walletAuthenticators: List[v1WalletAuthenticatorParams] = Field(
+        description="Wallet authenticators to add. Each entry is a type, address, and domain. verification_token is optional."
+    )
+
+
+class CreateWalletAuthenticatorsInput(TurnkeyBaseModel):
+    body: CreateWalletAuthenticatorsBody
+
+
 class CreateWebhookEndpointResponse(TurnkeyBaseModel):
     activity: v1Activity
     endpointId: str = Field(
@@ -11736,6 +13501,29 @@ class DeleteAuthenticatorsInput(TurnkeyBaseModel):
     body: DeleteAuthenticatorsBody
 
 
+class DeleteExternalSignerResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    publicKey: str = Field(
+        description="Hex-encoded public key of the deleted external signer."
+    )
+
+
+class DeleteExternalSignerBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    publicKey: str = Field(
+        description="Hex-encoded public key of the external signer to delete. The external signer must belong to the organization."
+    )
+    deleteWithoutExport: Optional[bool] = Field(
+        default=None,
+        description="Optional parameter for deleting the external signer along with the wrapped keys it generated, including keys owned by other organizations in its family. Turnkey stores a copy of these wrapped keys; the operator must keep its own backup, or the keys are permanently lost.",
+    )
+
+
+class DeleteExternalSignerInput(TurnkeyBaseModel):
+    body: DeleteExternalSignerBody
+
+
 class DeleteFiatOnRampCredentialResponse(TurnkeyBaseModel):
     activity: v1Activity
     fiatOnRampCredentialId: str = Field(
@@ -11770,6 +13558,20 @@ class DeleteInvitationBody(TurnkeyBaseModel):
 
 class DeleteInvitationInput(TurnkeyBaseModel):
     body: DeleteInvitationBody
+
+
+class DeleteIpAllowlistsResponse(TurnkeyBaseModel):
+    activity: v1Activity
+
+
+class DeleteIpAllowlistsBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    allowlistIds: List[str] = Field(description="Policies to delete, with their CIDRs.")
+
+
+class DeleteIpAllowlistsInput(TurnkeyBaseModel):
+    body: DeleteIpAllowlistsBody
 
 
 class DeleteMfaPolicyResponse(TurnkeyBaseModel):
@@ -12050,6 +13852,28 @@ class DeleteWalletAccountsInput(TurnkeyBaseModel):
     body: DeleteWalletAccountsBody
 
 
+class DeleteWalletAuthenticatorsResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators deleted."
+    )
+
+
+class DeleteWalletAuthenticatorsBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    userId: str = Field(
+        description="The ID of the User to remove wallet authenticators from."
+    )
+    walletAuthenticatorIds: List[str] = Field(
+        description="IDs of the wallet authenticators to delete."
+    )
+
+
+class DeleteWalletAuthenticatorsInput(TurnkeyBaseModel):
+    body: DeleteWalletAuthenticatorsBody
+
+
 class DeleteWalletsResponse(TurnkeyBaseModel):
     activity: v1Activity
     walletIds: List[str] = Field(
@@ -12110,6 +13934,10 @@ class EarnClaimRewardsBody(TurnkeyBaseModel):
     )
     sponsor: Optional[bool] = Field(
         default=None, description="Whether to sponsor this transaction via Gas Station."
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
     )
 
 
@@ -12174,6 +14002,10 @@ class EarnDepositBody(TurnkeyBaseModel):
     sponsor: Optional[bool] = Field(
         default=None, description="Whether to sponsor this transaction via Gas Station."
     )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
+    )
 
 
 class EarnDepositInput(TurnkeyBaseModel):
@@ -12227,6 +14059,10 @@ class EarnWithdrawBody(TurnkeyBaseModel):
     )
     amountValue: str = Field(
         description="The amount of the underlying asset to withdraw, in raw on-chain units. Pass 'MAX' to withdraw the entire position."
+    )
+    evmDataSuffix: Optional[str] = Field(
+        default=None,
+        description="Hex-encoded ERC-8021 attribution suffix (for example a Base builder code) to place at the end of the transaction input. EVM chains only.",
     )
 
 
@@ -12326,6 +14162,10 @@ class EthSendTransactionBody(TurnkeyBaseModel):
     calls: List[v1EthCallParams] = Field(
         description="Ordered list of calls to execute. Must contain between 1 and 50 entries. A single entry with sponsor=false uses EIP-1559; multiple entries use EIP-7702 batch execution via Gas Station."
     )
+    externalSignerPubkey: Optional[str] = Field(
+        default=None,
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
+    )
 
 
 class EthSendTransactionInput(TurnkeyBaseModel):
@@ -12381,26 +14221,39 @@ class ExecuteSwapResponse(TurnkeyBaseModel):
     quoteId: Optional[str] = Field(
         default=None, description="Quote identifier used for execution, if any."
     )
+    outputAmount: Optional[str] = Field(
+        default=None,
+        description="Quoted base-unit amount of the output asset. Set by execute_swap V4.",
+    )
+    minOutputAmount: Optional[str] = Field(
+        default=None,
+        description="Minimum base-unit amount of the output asset after slippage. Set by execute_swap V4.",
+    )
+    feeSponsorship: Optional[bool] = Field(
+        default=None,
+        description="Whether Turnkey paid the execution costs for this swap. Set by execute_swap V4.",
+    )
+    fixedRate: Optional[bool] = Field(
+        default=None,
+        description="Whether this swap used a 1:1 fixed rate. Set by execute_swap V4.",
+    )
+    estimatedCharges: Optional[v1SwapCharges] = Field(
+        default=None,
+        description="Estimated charges this swap adds to your invoice, one field per swap line item, from the executed quote. Present when fee_sponsorship or fixed_rate is true. Informational; the final amounts are settled after execution and reported by get_swap_status. Set by execute_swap V4.",
+    )
 
 
 class ExecuteSwapBody(TurnkeyBaseModel):
     timestampMs: Optional[str] = None
     organizationId: Optional[str] = None
-    quoteId: str = Field(
-        description="Quote identifier returned by create_swap_quote. Execution is bound to this quote; the signer is derived from the quote and must not be resupplied."
-    )
     inputToken: str = Field(description="CAIP-19 asset ID for the input asset.")
-    inputAmount: str = Field(
-        description="Exact base-unit amount of the input asset committed by the quote."
-    )
+    inputAmount: str = Field(description="Exact base-unit amount of the input asset.")
     outputToken: str = Field(description="CAIP-19 asset ID for the output asset.")
-    quotedOutputAmount: str = Field(
-        description="Exact quoted base-unit output amount committed by the quote."
+    sponsor: bool = Field(description="Whether the swap transaction is gas sponsored.")
+    destinationAddress: Optional[str] = Field(
+        default=None,
+        description="Raw public address that receives the output asset. Required for cross-protocol swaps and rejected otherwise. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.",
     )
-    minOutputAmount: str = Field(
-        description="Exact minimum base-unit output committed by the quote."
-    )
-    sponsor: bool = Field(description="Whether the quoted transaction is sponsored.")
     evmNonce: Optional[str] = Field(
         default=None,
         description="Exact EVM sender (EOA account) nonce. Valid only for a non-sponsored EVM swap. Honored for already-delegated (Type-2) batch swaps and single-call swaps; ignored for not-yet-delegated EIP-7702 (Type-4) batches where the outer nonce is derived from the authorization. Prefer gas_station_nonce for batch replay protection and use the nonces endpoint to fetch it. Omit to auto-fetch.",
@@ -12413,9 +14266,13 @@ class ExecuteSwapBody(TurnkeyBaseModel):
         default=None,
         description="Exact gas station delegate contract nonce used in the BatchExecution EIP-712 message. Valid for sponsored EVM swaps and non-sponsored EVM swaps that execute as a multi-call batch (for example ERC-20 approve + swap). This is the replay-protection nonce for gas-station batches; use the nonces endpoint to fetch it. Omit to auto-fetch.",
     )
-    destinationAddress: Optional[str] = Field(
+    boundQuote: Optional[v1ExecuteSwapBoundQuote] = Field(
         default=None,
-        description="Raw public address that receives the output asset. Required for cross-protocol swaps. The address must match the output token protocol. Wallet account IDs, private key IDs, and CAIP account or asset identifiers are not supported.",
+        description="Execute a quote returned by create_swap_quote at its exact terms.",
+    )
+    market: Optional[v1ExecuteSwapMarketTerms] = Field(
+        default=None,
+        description="Execute at the provider's price when the activity is approved, within the signed slippage and optional price floor.",
     )
 
 
@@ -12696,6 +14553,28 @@ class InitImportWalletInput(TurnkeyBaseModel):
     body: InitImportWalletBody
 
 
+class InitOauth2AuthenticateResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    enclaveTargetMessage: str = Field(
+        description="The TLS Fetcher-signed encryption target for OAuth 2.0 authentication inputs."
+    )
+
+
+class InitOauth2AuthenticateBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    oauth2CredentialId: str = Field(
+        description="The OAuth 2.0 credential whose authentication inputs will be encrypted to the target."
+    )
+    encryptionSuite: v1TransportEncryptionSuite = Field(
+        description="The transport encryption suite for the OAuth 2.0 authentication target."
+    )
+
+
+class InitOauth2AuthenticateInput(TurnkeyBaseModel):
+    body: InitOauth2AuthenticateBody
+
+
 class InitOtpResponse(TurnkeyBaseModel):
     activity: v1Activity
     otpId: str = Field(description="Unique identifier for an OTP flow")
@@ -12843,6 +14722,32 @@ class InitUserEmailRecoveryInput(TurnkeyBaseModel):
     body: InitUserEmailRecoveryBody
 
 
+class MintJwtResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    jwt: str = Field(description="Signed JWT in JWS compact serialization.")
+    signingKeyJwk: str = Field(
+        description="Public JWK of the key that signed the JWT. Verifiers should pin this key or fetch it from the issuer's JWKS, not trust it from this response."
+    )
+
+
+class MintJwtBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    profile: v1JwtProfile = Field(
+        description="Profile that defines which claims the JWT binds. Must match the set `profile_inputs` case."
+    )
+    audience: str = Field(
+        description="Origin of the receiving service, as `https://<lowercase host>[:port]` with no default port, path, query, or fragment. At most 256 characters. Becomes the `aud` claim."
+    )
+    httpAuthzV1: Optional[v1HttpAuthzV1Inputs] = Field(
+        default=None, description="Inputs for the `turnkey.io/http-authz/v1` profile."
+    )
+
+
+class MintJwtInput(TurnkeyBaseModel):
+    body: MintJwtBody
+
+
 class OauthResponse(TurnkeyBaseModel):
     activity: v1Activity
     userId: str = Field(description="Unique identifier for the authenticating User.")
@@ -12886,23 +14791,13 @@ class Oauth2AuthenticateBody(TurnkeyBaseModel):
     timestampMs: Optional[str] = None
     organizationId: Optional[str] = None
     oauth2CredentialId: str = Field(
-        description="The OAuth 2.0 credential id whose client_id and client_secret will be used in the OAuth 2.0 flow"
+        description="The OAuth 2.0 credential selected by the client and repeated inside the encrypted payload."
     )
-    authCode: str = Field(
-        description="The auth_code provided by the OAuth 2.0 provider to the end user to be exchanged for a Bearer token in the OAuth 2.0 flow"
+    encryptedMessage: str = Field(
+        description="Encryption suite specific ciphertext of a JSON object containing organization_id, oauth2_credential_id, client_id, provider, auth_code, code_verifier, redirect_uri, nonce, and optional bearer_token_target_public_key. For enclave encrypt v1 this is a JSON-encoded ClientSendMsg encrypted to target_public_key."
     )
-    redirectUri: str = Field(
-        description="The URI the user is redirected to after they have authenticated with the OAuth 2.0 provider"
-    )
-    codeVerifier: str = Field(
-        description="The code verifier used by OAuth 2.0 PKCE providers"
-    )
-    nonce: str = Field(
-        description="A nonce value set to sha256(publicKey), used to bind the OIDC token to a specific public key"
-    )
-    bearerTokenTargetPublicKey: Optional[str] = Field(
-        default=None,
-        description="An optional P256 public key to which, if provided, the bearer token will be encrypted and returned via the `encrypted_bearer_token` claim of the OIDC Token",
+    targetPublicKey: str = Field(
+        description="Targeted transport encryption public key, from the enclave target message returned by InitOauth2Authenticate."
     )
 
 
@@ -13193,6 +15088,21 @@ class SetIpAllowlistInput(TurnkeyBaseModel):
     body: SetIpAllowlistBody
 
 
+class SetIpAllowlistEnforcementResponse(TurnkeyBaseModel):
+    activity: v1Activity
+
+
+class SetIpAllowlistEnforcementBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    allowlistId: str = Field(description="Policy to update.")
+    enforced: bool = Field(description="Whether the policy is enforced.")
+
+
+class SetIpAllowlistEnforcementInput(TurnkeyBaseModel):
+    body: SetIpAllowlistEnforcementBody
+
+
 class SetOrganizationFeatureResponse(TurnkeyBaseModel):
     activity: v1Activity
     features: List[v1Feature] = Field(
@@ -13204,8 +15114,9 @@ class SetOrganizationFeatureBody(TurnkeyBaseModel):
     timestampMs: Optional[str] = None
     organizationId: Optional[str] = None
     name: v1FeatureName = Field(description="Name of the feature to set")
-    value: str = Field(
-        description="Optional value for the feature. Will override existing values if feature is already set."
+    value: Optional[str] = Field(
+        default=None,
+        description="Optional value for the feature. Will override existing values if feature is already set.",
     )
 
 
@@ -13255,7 +15166,7 @@ class SignRawPayloadBody(TurnkeyBaseModel):
     )
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing the payload.",
+        description="The public key of the external signer to use for signing the payload. Only needed for external signer requests.",
     )
 
 
@@ -13285,7 +15196,7 @@ class SignRawPayloadsBody(TurnkeyBaseModel):
     )
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing the payloads.",
+        description="The public key of the external signer to use for signing the payloads. Only needed for external signer requests.",
     )
 
 
@@ -13310,7 +15221,7 @@ class SignTransactionBody(TurnkeyBaseModel):
     type: v1TransactionType
     externalSignerPubkey: Optional[str] = Field(
         default=None,
-        description="The public key of the external signer to use for signing this transaction.",
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
     )
 
 
@@ -13343,6 +15254,10 @@ class SolSendTransactionBody(TurnkeyBaseModel):
     recentBlockhash: Optional[str] = Field(
         default=None,
         description="User-provided blockhash for replay protection / deadline control. If provided, it is used as-is, including for sponsored transactions (the transaction is only broadcastable while the blockhash is current). If omitted and sponsor=true, a fresh blockhash is fetched during execution.",
+    )
+    externalSignerPubkey: Optional[str] = Field(
+        default=None,
+        description="The public key of the external signer to use for signing this transaction. Only needed for external signer requests.",
     )
 
 
@@ -13513,6 +15428,50 @@ class UpdateFiatOnRampCredentialBody(TurnkeyBaseModel):
 
 class UpdateFiatOnRampCredentialInput(TurnkeyBaseModel):
     body: UpdateFiatOnRampCredentialBody
+
+
+class UpdateFiatRampCredentialResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    credentialId: str = Field(
+        description="Unique identifier of the fiat ramp credential that was updated"
+    )
+
+
+class UpdateFiatRampCredentialBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    credentialId: str = Field(
+        description="The ID of the fiat ramp credential to update"
+    )
+    provider: v1FiatRampProvider = Field(description="The fiat ramp provider")
+    apiKey: str = Field(
+        description="Non-secret half of the provider credential. MoonPay: publishable key (pk_test_ or pk_live_). Coinbase: CDP API key ID"
+    )
+    encryptedSecret: str = Field(
+        description="Secret half of the provider credential, encrypted to our on-ramp encryption public key. MoonPay: secret key (sk_test_ or sk_live_). Coinbase: Ed25519 private key"
+    )
+
+
+class UpdateFiatRampCredentialInput(TurnkeyBaseModel):
+    body: UpdateFiatRampCredentialBody
+
+
+class UpdateIpAllowlistRulesResponse(TurnkeyBaseModel):
+    activity: v1Activity
+
+
+class UpdateIpAllowlistRulesBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    allowlistId: str = Field(description="Policy to update.")
+    addRules: List[v1IpAllowlistIntentRule] = Field(
+        description="CIDRs to add. May be empty."
+    )
+    removeRules: List[str] = Field(description="CIDRs to remove. May be empty.")
+
+
+class UpdateIpAllowlistRulesInput(TurnkeyBaseModel):
+    body: UpdateIpAllowlistRulesBody
 
 
 class UpdateMfaPolicyResponse(TurnkeyBaseModel):
@@ -13890,7 +15849,7 @@ class UpsertSwapFeeSponsorshipLimitConfigBody(TurnkeyBaseModel):
         description="Positive rolling window duration in minutes, at most 153722867."
     )
     enabled: bool = Field(
-        description="Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission."
+        description="Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum."
     )
 
 
@@ -13918,7 +15877,7 @@ class UpsertSwapFixedRateLimitConfigBody(TurnkeyBaseModel):
         description="Positive rolling window duration in minutes, at most 153722867."
     )
     enabled: bool = Field(
-        description="Whether this spending window permits new swaps. Setting false only turns the saved window off and keeps its limits; it doesn't require the signed permission. This does not grant or remove the signed organization permission."
+        description="Whether this spending window permits new swaps. True also grants the billing parent's signed permission for the feature. False turns the saved window off, keeps its limits, and removes the permission. Granting or removing the permission needs root quorum."
     )
 
 
@@ -13952,6 +15911,32 @@ class VerifyOtpInput(TurnkeyBaseModel):
     body: VerifyOtpBody
 
 
+class VerifyWalletAuthenticatorResponse(TurnkeyBaseModel):
+    activity: v1Activity
+    verificationToken: str = Field(
+        description="Enclave-signed JWT binding the wallet, the wallet public key, and the ephemeral P-256 session key."
+    )
+
+
+class VerifyWalletAuthenticatorBody(TurnkeyBaseModel):
+    timestampMs: Optional[str] = None
+    organizationId: Optional[str] = None
+    message: str = Field(
+        description="SIWE or SIWS message. Ump accepts only the Turnkey supported login template."
+    )
+    signature: str = Field(
+        description="Wallet signature over the message. Ethereum: 65-byte hex personal_sign (r || s || v). Solana: 64-byte hex ed25519 signature."
+    )
+    publicKey: str = Field(
+        description="Wallet public key that signed the message. Ethereum: sec1 secp256k1 hex, compressed or uncompressed. Solana: 32-byte ed25519 hex."
+    )
+
+
+class VerifyWalletAuthenticatorInput(TurnkeyBaseModel):
+    body: VerifyWalletAuthenticatorBody
+
+
 class NOOPCodegenAnchorResponse(TurnkeyBaseModel):
     stamp: v1WebAuthnStamp
     tokenUsage: Optional[v1TokenUsage] = Field(default=None)
+    verificationClaims: Optional[v1VerificationClaims] = Field(default=None)
